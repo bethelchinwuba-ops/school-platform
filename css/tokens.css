@@ -1,0 +1,29 @@
+:root {
+  --bg: #f6f9ff;
+  --surface: #ffffff;
+  --glass: rgba(255, 255, 255, 0.7);
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-text: #ffffff;
+  --border: #dbe4f5;
+  --grid: rgba(37, 99, 235, 0.06);
+  --halo: rgba(37, 99, 235, 0.18);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --glow: 0 8px 28px rgba(37, 99, 235, 0.28);
+}
+
+[data-theme="dark"] {
+  --bg: #070b14;
+  --surface: #0e1524;
+  --glass: rgba(20, 30, 52, 0.6);
+  --text: #eaf0ff;
+  --muted: #93a1bd;
+  --primary: #3b82f6;
+  --primary-text: #06101f;
+  --border: #1f2c47;
+  --grid: rgba(120, 160, 255, 0.07);
+  --halo: rgba(59, 130, 246, 0.22);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  --glow: 0 0 28px rgba(59, 130, 246, 0.55);
+}
