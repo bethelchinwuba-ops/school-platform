@@ -42,3 +42,15 @@ body {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+.btn {
+  background: var(--primary);
+  color: var(--primary-text);
+  border: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: box-shadow 0.3s, transform 0.1s;
+}
+
+.btn:hover { box-shadow: var(--glow); }
+.btn:active { transform: scale(0.97); }
