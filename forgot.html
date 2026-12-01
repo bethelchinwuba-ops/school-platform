@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forgot password | School Platform</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <script src="js/theme.js"></script>
+  <script src="js/forgot.js" defer></script>
+</head>
+<body class="auth-page">
+
+  <button class="icon-btn auth-theme" id="theme-toggle" aria-label="Switch theme">◐</button>
+
+  <main class="auth">
+    <section class="auth__welcome">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="" width="32" height="32">
+        <span>School Platform</span>
+      </a>
+      <div>
+        <h1>Forgot your <span class="accent">password?</span></h1>
+        <p>It happens. Enter your email and we will send a one-time code so you can choose a new password.</p>
+      </div>
+      <a class="back" href="signin.html">← Back to sign in</a>
+    </section>
+
+    <form class="auth__form" id="forgot-form" novalidate>
+      <h2>Reset your password</h2>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="name@example.com" autocomplete="email">
+        <p class="field__error" id="email-error"></p>
+      </div>
+
+      <button class="btn" id="submit" type="submit">Send reset code</button>
+      <p class="auth__switch">Remembered it? <a href="signin.html">Sign in</a></p>
+      <p class="form-note" id="form-note" aria-live="polite"></p>
+    </form>
+  </main>
+
+</body>
+</html>

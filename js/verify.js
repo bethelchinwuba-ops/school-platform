@@ -147,18 +147,16 @@ function lockPage() {
 }
 
 // Correct code
-function showSuccess() {
-  clearInterval(timerId);
-  clearInterval(resendId);
-  setBoxesDisabled(true);
-  resendBtn.disabled = true;
-  resendWait.textContent = "";
-  verifyBtn.disabled = true;
-  clearError();
-  otpWrap.classList.add("otp--success");
-  timerEl.textContent = "";
-  doneEl.textContent = "Email verified ✓ Next: set your school's location (coming soon).";
-}
+  const purpose = sessionStorage.getItem("otpPurpose");
+
+  if (purpose === "reset") {
+    doneEl.textContent = "Code accepted ✓ Taking you to choose a new password...";
+    setTimeout(function () {
+      window.location.href = "reset.html";
+    }, 1200);
+  } else {
+    doneEl.textContent = "Email verified ✓ Next: set your school's location (coming soon).";
+  }
 
 // Submit
 form.addEventListener("submit", function (event) {
