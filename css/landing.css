@@ -109,3 +109,56 @@ a.btn { display: inline-block; text-decoration: none; }
   .steps { grid-template-columns: 1fr; }
   .card--highlight { transform: none; }
 }
+/* Scroll fade-in */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.js .reveal.visible { opacity: 1; transform: none; }
+
+/* Contact form */
+.contact { max-width: 560px; margin: 32px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.contact.card:hover { transform: none; }
+.contact label { font-weight: 600; font-size: 14px; margin-top: 8px; }
+.contact input, .contact textarea {
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.contact input:focus, .contact textarea:focus {
+  outline: none; border-color: var(--primary); box-shadow: var(--glow);
+}
+.contact .btn { margin-top: 16px; align-self: flex-start; padding: 12px 24px; }
+.form-note { min-height: 1.4em; margin: 8px 0 0; font-size: 14px; }
+.form-note--success { color: #16a34a; }
+[data-theme="dark"] .form-note--success { color: #4ade80; }
+
+/* Footer */
+.footer { border-top: 1px solid var(--border); padding: 32px 0; margin-top: 40px; }
+.footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer__links { display: flex; gap: 20px; }
+.footer__links a { color: var(--muted); text-decoration: none; }
+.footer__links a:hover { color: var(--text); }
+.footer__copy { color: var(--muted); font-size: 14px; margin: 0; width: 100%; }
+
+/* Phone menu */
+.menu-btn { display: none; }
+
+@media (max-width: 800px) {
+  .menu-btn { display: inline-grid; place-items: center; }
+  .links {
+    display: none;
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 16px;
+    padding: 20px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav--open .links { display: flex; }
+}
+
+@media (max-width: 560px) {
+  .actions .btn--ghost { display: none; }
+}
