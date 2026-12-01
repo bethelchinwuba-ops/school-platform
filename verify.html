@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify your email | School Platform</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <script src="js/theme.js"></script>
+  <script src="js/verify.js" defer></script>
+</head>
+<body class="auth-page">
+
+  <button class="icon-btn auth-theme" id="theme-toggle" aria-label="Switch theme">◐</button>
+
+  <main class="auth">
+    <section class="auth__welcome">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="" width="32" height="32">
+        <span>School Platform</span>
+      </a>
+      <div>
+        <h1>Verify your <span class="accent">email</span></h1>
+        <p>This one-time code proves the email is yours and keeps your school's data safe.</p>
+      </div>
+      <a class="back" href="register.html">← Back to register</a>
+    </section>
+
+    <form class="auth__form" id="otp-form" novalidate>
+      <h2>Check your email</h2>
+      <p class="otp__sent">We sent a 6-digit code to <strong id="email-masked">your email</strong>.</p>
+
+      <div class="otp" id="otp" role="group" aria-label="Verification code">
+        <input class="otp__box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+        <input class="otp__box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 2">
+        <input class="otp__box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 3">
+        <input class="otp__box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 4">
+        <input class="otp__box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 5">
+        <input class="otp__box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 6">
+      </div>
+
+      <p class="field__error" id="otp-error" aria-live="polite"></p>
+      <p class="otp__timer" id="timer"></p>
+
+      <button class="btn" id="verify" type="submit" disabled>Verify</button>
+
+      <p class="auth__switch">
+        Did not get it?
+        <button type="button" class="linkbtn" id="resend" disabled>Resend code</button>
+        <span id="resend-wait"></span>
+      </p>
+
+      <p class="form-note form-note--success" id="done" aria-live="polite"></p>
+      <p class="demo" id="demo"></p>
+    </form>
+  </main>
+
+</body>
+</html>

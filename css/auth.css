@@ -115,3 +115,41 @@
 @media (max-width: 700px) {
   .auth--reverse { flex-direction: column; }
 }
+/* ===== Verify OTP page ===== */
+.otp__sent { color: var(--muted); margin: 0; line-height: 1.5; }
+.otp__sent strong { color: var(--text); }
+
+.otp { display: flex; gap: 10px; margin: 16px 0 4px; }
+.auth__form .otp__box {
+  flex: 1; min-width: 0; max-width: 56px; height: 60px;
+  padding: 0; text-align: center;
+  font-size: 24px; font-weight: 700;
+  border-radius: 12px;
+}
+
+.otp--error .otp__box { border-color: #dc2626; animation: shake 0.4s; }
+.otp--success .otp__box { border-color: #16a34a; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.otp__timer { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
+
+.linkbtn {
+  background: none; border: none; padding: 0;
+  font: inherit; font-weight: 600; color: var(--primary); cursor: pointer;
+}
+.linkbtn:disabled { color: var(--muted); cursor: not-allowed; }
+
+.form-note--success { color: #16a34a; font-weight: 600; }
+[data-theme="dark"] .form-note--success { color: #4ade80; }
+
+.demo {
+  font-size: 13px; color: var(--muted); line-height: 1.5;
+  border: 1px dashed var(--border); border-radius: 10px;
+  padding: 10px 12px; margin: 12px 0 0;
+}
