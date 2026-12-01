@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register your school | School Platform</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <script src="js/theme.js"></script>
+  <script src="js/register.js" defer></script>
+</head>
+<body class="auth-page">
+
+  <button class="icon-btn auth-theme" id="theme-toggle" aria-label="Switch theme">◐</button>
+
+  <main class="auth auth--reverse">
+    <section class="auth__welcome">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="" width="32" height="32">
+        <span>School Platform</span>
+      </a>
+      <div>
+        <h1>Set up your <span class="accent">school</span></h1>
+        <p>Create the admin account for your school. Next, you will add teachers, students and parents.</p>
+        <ul class="perks">
+          <li>Attendance and results in one place</li>
+          <li>Secure logins with a one-time code</li>
+          <li>One platform for admins, teachers, students and parents</li>
+        </ul>
+      </div>
+      <a class="back" href="index.html">← Back to home</a>
+    </section>
+
+    <form class="auth__form" id="register-form" novalidate>
+      <h2>Register your school</h2>
+
+      <div class="field">
+        <label for="school">School name</label>
+        <input id="school" type="text" placeholder="e.g. Greenfield College" autocomplete="organization">
+        <p class="field__error" id="school-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="type">School type</label>
+        <select id="type">
+          <option value="secondary" selected>Secondary school</option>
+          <option value="university" disabled>University (coming soon)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="admin">Your full name</label>
+        <input id="admin" type="text" placeholder="Admin full name" autocomplete="name">
+        <p class="field__error" id="admin-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="email">Your email</label>
+        <input id="email" type="email" placeholder="name@example.com" autocomplete="email">
+        <p class="field__error" id="email-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="pw">
+          <input id="password" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+          <button type="button" class="pw__toggle" id="pw-toggle" aria-label="Show password">Show</button>
+        </div>
+        <div class="meter" aria-hidden="true"><span id="meter-bar"></span></div>
+        <p class="meter__label" id="meter-label">Use 8+ characters with letters, numbers and symbols.</p>
+        <p class="field__error" id="password-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" type="password" placeholder="Type it again" autocomplete="new-password">
+        <p class="field__error" id="confirm-error"></p>
+      </div>
+
+      <label class="check">
+        <input id="terms" type="checkbox">
+        <span>I agree to the Terms and Privacy Policy</span>
+      </label>
+
+      <button class="btn" id="submit" type="submit" disabled>Create school</button>
+      <p class="auth__switch">Already registered? <a href="signin.html">Sign in</a></p>
+      <p class="form-note" id="form-note" aria-live="polite"></p>
+    </form>
+  </main>
+
+</body>
+</html>

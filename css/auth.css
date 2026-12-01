@@ -1,0 +1,55 @@
+/* ===== Register page ===== */
+.auth--reverse { flex-direction: row-reverse; }
+
+.perks { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+.perks li { opacity: 0.9; }
+.perks li::before { content: "✓  "; font-weight: 700; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+
+.auth__form select {
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; font: inherit;
+}
+.auth__form select:focus { outline: none; border-color: var(--primary); box-shadow: var(--glow); }
+
+/* Errors */
+.field__error { color: #dc2626; font-size: 13px; min-height: 1.2em; margin: 0; }
+[data-theme="dark"] .field__error { color: #f87171; }
+.field--invalid input { border-color: #dc2626; }
+
+/* Password box with Show button */
+.pw { position: relative; display: flex; }
+.pw input { flex: 1; padding-right: 64px; }
+.pw__toggle {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer;
+  color: var(--primary); font-weight: 600; font-size: 13px;
+}
+
+/* Strength meter */
+.meter { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; }
+.meter span { display: block; height: 100%; width: 0; border-radius: 99px; background: #dc2626; transition: width 0.3s, background 0.3s; }
+.meter__label { font-size: 13px; color: var(--muted); margin: 0; }
+
+/* Checkbox row */
+.check { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
+.auth__form .check input { width: 18px; height: 18px; margin: 0; padding: 0; accent-color: var(--primary); box-shadow: none; }
+
+/* Disabled button and spinner */
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn:disabled:hover { box-shadow: none; }
+.btn.loading { position: relative; color: transparent; pointer-events: none; }
+.btn.loading:disabled { opacity: 1; }
+.btn.loading::after {
+  content: ""; position: absolute; inset: 0; margin: auto;
+  width: 18px; height: 18px;
+  border: 2px solid var(--primary-text); border-right-color: transparent;
+  border-radius: 50%; animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 700px) {
+  .auth--reverse { flex-direction: column; }
+}
