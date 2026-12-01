@@ -11,6 +11,11 @@
   --halo: rgba(37, 99, 235, 0.18);
   --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
   --glow: 0 8px 28px rgba(37, 99, 235, 0.28);
+  --footer-bg: #ffffff;
+  --footer-text: #0f172a;
+  --footer-muted: #475569;
+  --footer-glow: rgba(37, 99, 235, 0.25);
+  --footer-border: #cfdcf5;
 }
 
 [data-theme="dark"] {
@@ -26,4 +31,9 @@
   --halo: rgba(59, 130, 246, 0.22);
   --shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
   --glow: 0 0 28px rgba(59, 130, 246, 0.55);
+  --footer-bg: #050810;
+  --footer-text: #f1f5ff;
+  --footer-muted: #a9b8d9;
+  --footer-glow: rgba(59, 130, 246, 0.45);
+  --footer-border: #1d2a47;
 }

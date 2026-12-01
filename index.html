@@ -24,6 +24,8 @@
         <a href="#features">Features</a>
         <a href="#how">How it works</a>
         <a href="#contact">Contact</a>
+        <a class="btn btn--ghost links__cta" href="signin.html">Log in</a>
+        <a class="btn links__cta" href="register.html">Register school</a>
       </nav>
 
       <div class="actions">
@@ -95,8 +97,6 @@
           secure place.
         </p>
       </section>
-
-      <
       <section class="container section reveal" id="features">
         <p class="eyebrow">Features</p>
         <h2>Built for everyone in the school</h2>
@@ -191,18 +191,43 @@
       </section>
     </main>
     <footer class="footer">
-      <div class="container footer__inner">
-        <div class="brand">
-          <img src="assets/logo.svg" alt="" width="28" height="28" />
-          <span>School Platform</span>
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <a class="brand" href="#home">
+              <img src="assets/logo.svg" alt="" width="32" height="32" />
+              <span>School Platform</span>
+            </a>
+            <p>
+              Attendance, results and progress for the whole school community,
+              in one secure place.
+            </p>
+          </div>
+
+          <nav aria-label="Explore">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About us</a></li>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#how">How it works</a></li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Get started">
+            <h4>Get started</h4>
+            <ul>
+              <li><a href="register.html">Register your school</a></li>
+              <li><a href="signin.html">Log in</a></li>
+              <li><a href="#contact">Contact us</a></li>
+            </ul>
+          </nav>
         </div>
-        <nav class="footer__links">
-          <a href="#home">Home</a>
-          <a href="#about">About us</a>
-          <a href="#features">Features</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <p class="footer__copy">© 2026 School Platform. All rights reserved.</p>
+
+        <div class="footer__bottom">
+          <span>© 2026 School Platform. All rights reserved.</span>
+          <span>Privacy · Terms</span>
+        </div>
       </div>
     </footer>
   </body>
