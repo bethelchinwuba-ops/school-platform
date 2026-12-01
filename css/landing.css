@@ -76,3 +76,36 @@ a.btn { display: inline-block; text-decoration: none; }
   .hero { grid-template-columns: 1fr; }
   .links { display: none; }
 }
+/* Sections */
+.section { padding-top: 80px; padding-bottom: 80px; scroll-margin-top: 80px; }
+.section h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; margin: 10px 0 16px; }
+.lead { color: var(--muted); max-width: 60ch; line-height: 1.7; font-size: 18px; }
+
+/* Feature cards */
+.cards { display: flex; gap: 16px; margin-top: 32px; }
+.cards .card { flex: 1; margin: 0; max-width: none; }
+.num { display: block; color: var(--primary); font-weight: 700; margin-bottom: 12px; }
+.card p { color: var(--muted); line-height: 1.6; }
+.card--highlight .num { color: var(--primary-text); }
+.card--highlight p { color: var(--primary-text); opacity: 0.85; }
+.card--highlight:hover { transform: translateY(-16px); }
+.more { color: var(--primary-text); font-weight: 700; text-decoration: none; }
+
+/* Steps */
+.steps {
+  list-style: none; padding: 0; margin: 32px 0 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.steps p { color: var(--muted); line-height: 1.6; }
+.dot {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--primary); color: var(--primary-text);
+  font-weight: 700; box-shadow: var(--glow); margin-bottom: 14px;
+}
+
+@media (max-width: 800px) {
+  .cards { flex-direction: column; }
+  .steps { grid-template-columns: 1fr; }
+  .card--highlight { transform: none; }
+}
