@@ -3,7 +3,7 @@ const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
 document.documentElement.setAttribute(
   "data-theme",
-  saved || (prefersDark ? "dark" : "light")
+  saved || (prefersDark ? "dark" : "light"),
 );
 document.documentElement.classList.add("js");
 
