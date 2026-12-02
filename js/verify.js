@@ -1,3 +1,8 @@
+
+const API_URL = "http://127.0.0.1:5000";
+const CODE_LIFETIME = 5 * 60;
+const RESEND_WAIT = 30;
+
 const boxes = [...document.querySelectorAll(".otp__box")];
 const otpWrap = document.getElementById("otp");
 const form = document.getElementById("otp-form");
@@ -8,42 +13,53 @@ const resendBtn = document.getElementById("resend");
 const resendWait = document.getElementById("resend-wait");
 const doneEl = document.getElementById("done");
 const demoEl = document.getElementById("demo");
+const emailMasked = document.getElementById("email-masked");
 
-const CODE_LIFETIME = 5 * 60; // seconds before the code expires
-const RESEND_WAIT = 30;       // seconds between resends
-const MAX_TRIES = 5;          // wrong tries before locking
+const email = sessionStorage.getItem("pendingEmail");
+const verificationNotice = sessionStorage.getItem("verificationNotice");
 
-let code = "";
-let tries = 0;
-let locked = false;
-let secondsLeft = 0;
-let resendLeft = 0;
+let secondsLeft = CODE_LIFETIME;
+let resendLeft = RESEND_WAIT;
 let timerId = null;
 let resendId = null;
+let busy = false;
+let verified = false;
 
-// Show the email partly hidden: b***@gmail.com
-const email = sessionStorage.getItem("pendingEmail");
-if (email) {
-  const parts = email.split("@");
-  document.getElementById("email-masked").textContent = parts[0].charAt(0) + "***@" + parts[1];
+function maskEmail(value) {
+  const parts = value.split("@");
+
+  if (parts.length !== 2) return "your email";
+
+  return parts[0].charAt(0) + "***@" + parts[1];
 }
 
-// DEMO ONLY: the real server will make and email the code
-function newCode() {
-  code = String(Math.floor(100000 + Math.random() * 900000));
-  demoEl.textContent = "Demo mode: no email is sent yet. Your code is " + code + ". The real server will email it.";
+if (email) {
+  emailMasked.textContent = maskEmail(email);
+} else {
+  errorEl.textContent = "No pending email found. Please register again.";
+  verifyBtn.disabled = true;
+  resendBtn.disabled = true;
+  setBoxesDisabled(true);
+}
+
+if (verificationNotice) {
+  doneEl.textContent =
+    "Your account was created, but the first verification email could not be sent. Wait for the resend option and request another code.";
+  sessionStorage.removeItem("verificationNotice");
+}
+
+if (demoEl) {
+  demoEl.textContent = "";
 }
 
 function getCode() {
-  return boxes.map(function (box) { return box.value; }).join("");
+  return boxes.map((box) => box.value).join("");
 }
 
-function setBoxesDisabled(flag) {
-  boxes.forEach(function (box) { box.disabled = flag; });
-}
-
-function refreshButton() {
-  verifyBtn.disabled = locked || secondsLeft <= 0 || getCode().length < boxes.length;
+function setBoxesDisabled(disabled) {
+  boxes.forEach((box) => {
+    box.disabled = disabled;
+  });
 }
 
 function clearError() {
@@ -51,162 +67,260 @@ function clearError() {
   otpWrap.classList.remove("otp--error");
 }
 
-// Countdown
+function showError(message) {
+  errorEl.textContent = message;
+  otpWrap.classList.remove("otp--error");
+
+  setTimeout(() => {
+    otpWrap.classList.add("otp--error");
+  }, 10);
+}
+
+function refreshButton() {
+  verifyBtn.disabled =
+    !email ||
+    busy ||
+    verified ||
+    secondsLeft <= 0 ||
+    getCode().length !== boxes.length;
+}
+
 function renderTimer() {
-  const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
-  const s = String(secondsLeft % 60).padStart(2, "0");
-  timerEl.textContent = "Code expires in " + m + ":" + s;
+  const minutes = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+  const seconds = String(secondsLeft % 60).padStart(2, "0");
+
+  timerEl.textContent =
+    secondsLeft > 0
+      ? `Code expires in ${minutes}:${seconds}`
+      : "Code expired. Please request a new one.";
 }
 
 function startTimer() {
   clearInterval(timerId);
+
   secondsLeft = CODE_LIFETIME;
+  setBoxesDisabled(false);
   renderTimer();
 
-  timerId = setInterval(function () {
+  timerId = setInterval(() => {
     secondsLeft--;
-    renderTimer();
+
     if (secondsLeft <= 0) {
+      secondsLeft = 0;
       clearInterval(timerId);
-      timerEl.textContent = "Code expired. Please request a new one.";
       setBoxesDisabled(true);
-      resendBtn.disabled = false;
-      resendWait.textContent = "";
-      refreshButton();
     }
+
+    renderTimer();
+    refreshButton();
   }, 1000);
 }
 
-// Resend wait
 function startResendWait() {
   clearInterval(resendId);
+
   resendLeft = RESEND_WAIT;
   resendBtn.disabled = true;
-  resendWait.textContent = "(" + resendLeft + "s)";
+  resendWait.textContent = `(${resendLeft}s)`;
 
-  resendId = setInterval(function () {
+  resendId = setInterval(() => {
     resendLeft--;
+
     if (resendLeft <= 0) {
       clearInterval(resendId);
-      resendBtn.disabled = false;
+      resendBtn.disabled = verified || busy;
       resendWait.textContent = "";
     } else {
-      resendWait.textContent = "(" + resendLeft + "s)";
+      resendWait.textContent = `(${resendLeft}s)`;
     }
   }, 1000);
 }
 
-// The six boxes
-boxes.forEach(function (box, i) {
-  box.addEventListener("input", function () {
-    box.value = box.value.replace(/\D/g, "").slice(-1); // digits only
-    if (box.value && i < boxes.length - 1) {
-      boxes[i + 1].focus();
+function clearBoxes() {
+  boxes.forEach((box) => {
+    box.value = "";
+  });
+
+  if (boxes.length) {
+    boxes[0].focus();
+  }
+
+  refreshButton();
+}
+
+function fillBoxes(value) {
+  const digits = value.replace(/\D/g, "").slice(0, boxes.length);
+
+  boxes.forEach((box, index) => {
+    box.value = digits[index] || "";
+  });
+
+  boxes[Math.min(digits.length, boxes.length - 1)].focus();
+  refreshButton();
+}
+
+// OTP input, including autofill and paste.
+boxes.forEach((box, index) => {
+  box.addEventListener("input", () => {
+    const digits = box.value.replace(/\D/g, "");
+
+    if (digits.length > 1) {
+      fillBoxes(digits);
+    } else {
+      box.value = digits;
+
+      if (digits && index < boxes.length - 1) {
+        boxes[index + 1].focus();
+      }
     }
+
     clearError();
     refreshButton();
   });
 
-  box.addEventListener("keydown", function (event) {
-    if (event.key === "Backspace" && box.value === "" && i > 0) {
-      boxes[i - 1].focus();
-      boxes[i - 1].value = "";
+  box.addEventListener("keydown", (event) => {
+    if (event.key === "Backspace" && box.value === "" && index > 0) {
+      boxes[index - 1].focus();
+      boxes[index - 1].value = "";
       refreshButton();
     }
-    if (event.key === "ArrowLeft" && i > 0) boxes[i - 1].focus();
-    if (event.key === "ArrowRight" && i < boxes.length - 1) boxes[i + 1].focus();
+
+    if (event.key === "ArrowLeft" && index > 0) {
+      boxes[index - 1].focus();
+    }
+
+    if (event.key === "ArrowRight" && index < boxes.length - 1) {
+      boxes[index + 1].focus();
+    }
   });
 
-  box.addEventListener("paste", function (event) {
+  box.addEventListener("paste", (event) => {
     event.preventDefault();
-    const text = event.clipboardData.getData("text").replace(/\D/g, "").slice(0, boxes.length);
-    text.split("").forEach(function (digit, k) {
-      boxes[k].value = digit;
-    });
-    boxes[Math.min(text.length, boxes.length - 1)].focus();
+    fillBoxes(event.clipboardData.getData("text"));
     clearError();
-    refreshButton();
   });
 
-  box.addEventListener("focus", function () {
+  box.addEventListener("focus", () => {
     box.select();
   });
 });
 
-// Too many wrong tries
-function lockPage() {
-  locked = true;
-  clearInterval(timerId);
-  clearInterval(resendId);
-  setBoxesDisabled(true);
-  resendBtn.disabled = true;
-  resendWait.textContent = "";
-  timerEl.textContent = "Locked for security.";
-  errorEl.textContent = "Too many wrong tries. Please try again later.";
-  refreshButton();
-}
-
-// Correct code
-  const purpose = sessionStorage.getItem("otpPurpose");
-
-  if (purpose === "reset") {
-    doneEl.textContent = "Code accepted ✓ Taking you to choose a new password...";
-    setTimeout(function () {
-      window.location.href = "reset.html";
-    }, 1200);
-  } else {
-    doneEl.textContent = "Email verified ✓ Next: set your school's location (coming soon).";
-  }
-
-// Submit
-form.addEventListener("submit", function (event) {
+// Verify email through the backend.
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (locked || secondsLeft <= 0) return;
 
-  const entered = getCode();
-  if (entered.length < boxes.length) return;
+  if (!email || busy || verified || secondsLeft <= 0) return;
 
-  if (entered === code) {
-    showSuccess();
+  const code = getCode();
+
+  if (!/^\d{6}$/.test(code)) {
+    showError("Enter all six digits.");
     return;
   }
 
-  tries++;
-  const left = MAX_TRIES - tries;
+  busy = true;
+  verifyBtn.disabled = true;
+  verifyBtn.textContent = "Verifying...";
+  clearError();
 
-  // Restart the shake animation
-  otpWrap.classList.remove("otp--error");
-  setTimeout(function () { otpWrap.classList.add("otp--error"); }, 10);
+  try {
+    const response = await fetch(`${API_URL}/api/auth/verify-email`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email, code }),
+    });
 
-  boxes.forEach(function (box) { box.value = ""; });
-  boxes[0].focus();
+    const data = await response.json();
 
-  if (left <= 0) {
-    lockPage();
-  } else {
-    errorEl.textContent = "That code is not correct. " + left + (left === 1 ? " try left." : " tries left.");
+    if (!response.ok) {
+      showError(data.error || "Verification failed. Please try again.");
+      clearBoxes();
+      return;
+    }
+
+    verified = true;
+
+    clearInterval(timerId);
+    clearInterval(resendId);
+
+    setBoxesDisabled(true);
+    resendBtn.disabled = true;
+    verifyBtn.disabled = true;
+
+    timerEl.textContent = "";
+    resendWait.textContent = "";
+    doneEl.textContent =
+      data.message || "Email verified successfully.";
+
+    sessionStorage.removeItem("pendingEmail");
+    sessionStorage.removeItem("verificationNotice");
+  } catch (error) {
+    showError("Could not reach the server. Please try again.");
+  } finally {
+    busy = false;
+    verifyBtn.textContent = "Verify";
+    refreshButton();
+
+    if (verified) {
+      verifyBtn.disabled = true;
+    }
+  }
+});
+
+// Request another verification email.
+resendBtn.addEventListener("click", async () => {
+  if (!email || busy || verified || resendLeft > 0) return;
+
+  busy = true;
+  resendBtn.disabled = true;
+  verifyBtn.disabled = true;
+  clearError();
+
+  try {
+    const response = await fetch(
+      `${API_URL}/api/auth/resend-verification`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      showError(data.error || "Unable to request another code.");
+      return;
+    }
+
+    clearBoxes();
+    startTimer();
+    startResendWait();
+
+    doneEl.textContent =
+      data.message ||
+      "If your account is eligible, a new verification email will be sent.";
+  } catch (error) {
+    showError("Could not reach the server. Please try again.");
+  } finally {
+    busy = false;
+    resendBtn.disabled = verified || resendLeft > 0;
     refreshButton();
   }
 });
 
-// Resend
-resendBtn.addEventListener("click", function () {
-  if (locked) return;
-  newCode();
-  boxes.forEach(function (box) {
-    box.value = "";
-    box.disabled = false;
-  });
-  clearError();
+// Initial page setup.
+if (email) {
   startTimer();
   startResendWait();
-  boxes[0].focus();
-  refreshButton();
-});
 
-// Start
-newCode();
-startTimer();
-startResendWait();
-boxes[0].focus();
+  if (boxes.length) {
+    boxes[0].focus();
+  }
+}
+
 refreshButton();
