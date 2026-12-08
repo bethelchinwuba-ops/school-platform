@@ -1,4 +1,6 @@
-
+// Register page: validation, password Show/Hide, strength meter, and the
+// call to the backend. The backend serves this page itself
+// (http://127.0.0.1:5000), so API paths are relative and need no CORS.
 const API_URL = "http://127.0.0.1:5000";
 
 const form = document.getElementById("register-form");
@@ -8,18 +10,34 @@ const terms = document.getElementById("terms");
 
 const fields = {
   school: document.getElementById("school"),
+  country: document.getElementById("country"),
+  state: document.getElementById("state"),
+  city: document.getElementById("city"),
   admin: document.getElementById("admin"),
   email: document.getElementById("email"),
   password: document.getElementById("password"),
   confirm: document.getElementById("confirm"),
 };
 
+// Each rule returns an error message, or "" when the value is fine.
 const rules = {
   school(value) {
     if (value.trim().length < 3 || value.trim().length > 100) {
       return "School name must be between 3 and 100 characters.";
     }
     return "";
+  },
+
+  country(value) {
+    return value === "Nigeria" ? "" : "Choose a supported country.";
+  },
+
+  state(value) {
+    return value ? "" : "Choose the state where the school is located.";
+  },
+
+  city(value) {
+    return value.trim().length >= 2 && value.trim().length <= 80 ? "" : "Enter the school city or local area.";
   },
 
   admin(value) {
@@ -54,6 +72,7 @@ const rules = {
   },
 };
 
+// The red border is styled in auth.css as ".field--invalid input".
 function showError(name, message) {
   const field = fields[name];
   if (!field) return;
@@ -61,7 +80,7 @@ function showError(name, message) {
   const wrapper = field.closest(".field");
   const error = wrapper?.querySelector(".field__error");
 
-  field.classList.add("input--error");
+  wrapper?.classList.add("field--invalid");
 
   if (error) {
     error.textContent = message;
@@ -75,7 +94,7 @@ function clearError(name) {
   const wrapper = field.closest(".field");
   const error = wrapper?.querySelector(".field__error");
 
-  field.classList.remove("input--error");
+  wrapper?.classList.remove("field--invalid");
 
   if (error) {
     error.textContent = "";
@@ -94,8 +113,13 @@ function validateField(name) {
   return true;
 }
 
+// Checks EVERY field (no early stop), so all the errors show at once.
+function validateAll() {
+  return Object.keys(rules).map(validateField).every(Boolean);
+}
+
 function isFormValid() {
-  const valid = Object.keys(rules).every(validateField);
+  const valid = validateAll();
 
   if (!terms.checked) {
     note.textContent = "Please accept the terms and conditions.";
@@ -106,13 +130,14 @@ function isFormValid() {
 }
 
 function refreshButton() {
-  submitBtn.disabled =
-    !Object.keys(rules).every((name) => {
-      return !rules[name](fields[name].value);
-    }) || !terms.checked;
+  const allValid = Object.keys(rules).every((name) => {
+    return !rules[name](fields[name].value);
+  });
+
+  submitBtn.disabled = !allValid || !terms.checked;
 }
 
-Object.keys(fields).forEach((name) => {
+Object.keys(rules).forEach((name) => {
   fields[name].addEventListener("input", () => {
     validateField(name);
 
@@ -135,21 +160,97 @@ terms.addEventListener("change", () => {
   refreshButton();
 });
 
-// Password visibility
-document.querySelectorAll("[data-password-toggle]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const targetId = button.getAttribute("data-password-toggle");
-    const passwordField = document.getElementById(targetId);
+// ---------- Password Show / Hide (both password fields) ----------
+const pwToggle = document.getElementById("pw-toggle");
 
-    if (!passwordField) return;
+if (pwToggle) {
+  pwToggle.addEventListener("click", () => {
+    const isShowing = fields.password.type === "text";
+    const newType = isShowing ? "password" : "text";
 
-    const showing = passwordField.type === "text";
-    passwordField.type = showing ? "password" : "text";
-    button.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+    fields.password.type = newType;
+    fields.confirm.type = newType;
+
+    pwToggle.textContent = isShowing ? "Show" : "Hide";
+    pwToggle.setAttribute(
+      "aria-label",
+      isShowing ? "Show password" : "Hide password"
+    );
   });
+}
+
+// ---------- Password strength meter ----------
+const meterBar = document.getElementById("meter-bar");
+const meterLabel = document.getElementById("meter-label");
+const meterHint = meterLabel ? meterLabel.textContent : "";
+
+const strengthLevels = [
+  { width: "10%", color: "#dc2626", text: "Very weak" },
+  { width: "25%", color: "#dc2626", text: "Weak" },
+  { width: "50%", color: "#f59e0b", text: "Fair" },
+  { width: "75%", color: "#22c55e", text: "Good" },
+  { width: "90%", color: "#16a34a", text: "Strong" },
+  { width: "100%", color: "#16a34a", text: "Very strong" },
+];
+
+function scorePassword(value) {
+  let score = 0;
+
+  if (value.length >= 8) score++;
+  if (value.length >= 12) score++;
+  if (/[a-z]/.test(value) && /[A-Z]/.test(value)) score++;
+  if (/\d/.test(value)) score++;
+  if (/[^A-Za-z0-9]/.test(value)) score++;
+
+  return score;
+}
+
+function updateMeter() {
+  if (!meterBar || !meterLabel) return;
+
+  const value = fields.password.value;
+
+  if (!value) {
+    meterBar.style.width = "0%";
+    meterLabel.textContent = meterHint;
+    return;
+  }
+
+  const level = strengthLevels[scorePassword(value)];
+
+  meterBar.style.width = level.width;
+  meterBar.style.background = level.color;
+  meterLabel.textContent = "Strength: " + level.text;
+}
+
+fields.password.addEventListener("input", updateMeter);
+
+// Nigeria is the first supported directory. City stays editable because
+// school towns and local areas are not covered by a short preset list.
+const nigeriaStates = [
+  "Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", "Bayelsa", "Benue", "Borno",
+  "Cross River", "Delta", "Ebonyi", "Edo", "Ekiti", "Enugu", "Federal Capital Territory",
+  "Gombe", "Imo", "Jigawa", "Kaduna", "Kano", "Katsina", "Kebbi", "Kogi", "Kwara",
+  "Lagos", "Nasarawa", "Niger", "Ogun", "Ondo", "Osun", "Oyo", "Plateau", "Rivers",
+  "Sokoto", "Taraba", "Yobe", "Zamfara",
+];
+const stateNames = [...nigeriaStates].sort((a, b) =>
+  a === "Federal Capital Territory" ? -1 : b === "Federal Capital Territory" ? 1 : a.localeCompare(b)
+);
+stateNames.forEach((name) => fields.state.add(new Option(name, name)));
+
+fields.state.addEventListener("change", () => {
+  clearError("state");
+  refreshButton();
 });
 
-// Submit
+fields.country.addEventListener("change", () => {
+  fields.state.value = "";
+  fields.state.dispatchEvent(new Event("change"));
+  refreshButton();
+});
+
+// ---------- Submit ----------
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -173,6 +274,11 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify({
         school: fields.school.value.trim(),
         type: document.getElementById("type").value,
+        location: {
+          country: fields.country.value,
+          state: fields.state.value,
+          city: fields.city.value,
+        },
         admin: fields.admin.value.trim(),
         email: pendingEmail,
         password: fields.password.value,
@@ -222,6 +328,12 @@ form.addEventListener("submit", async (event) => {
     submitBtn.classList.remove("loading");
     refreshButton();
   }
+});
+
+// If the user comes back with the Back button, reset the button.
+window.addEventListener("pageshow", () => {
+  submitBtn.classList.remove("loading");
+  refreshButton();
 });
 
 refreshButton();

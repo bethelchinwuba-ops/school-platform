@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2563eb">
+  <title>Activity log | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script><script type="module" src="/js/admin-activity.js"></script>
+</head>
+<body class="portal-page" data-role="SCHOOL_ADMIN" data-page="activity">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Admin navigation"><a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a><nav class="sidebar__nav" id="sidebar-nav" aria-label="Admin menu"></nav><div class="sidebar__foot" id="school-chip"></div></aside>
+    <div class="scrim" id="scrim"></div><div class="main">
+      <header class="topbar"><button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button><div class="search"><input id="activity-search" type="search" placeholder="Search activity" aria-label="Search activity log"></div><span class="topbar__spacer"></span><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button><button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button><div class="user"><button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button><div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div></div></header>
+      <main class="content"><div class="page-head"><div><p class="platform-eyebrow">SCHOOL OPERATIONS</p><h1>Activity log</h1><p>A clear record of recent changes and actions in this school workspace.</p></div><label class="portal-filter"><span>Activity type</span><select id="activity-filter"><option value="">All activity</option><option value="attendance">Attendance</option><option value="result">Results</option><option value="student">Students</option><option value="message">Messages</option><option value="settings">Settings</option></select></label></div>
+        <p class="notice" id="activity-error" hidden>Could not load activity. Please refresh the page.</p>
+        <section class="stats activity-summary" aria-label="Recent activity summary"><article class="panel stat"><p class="stat__label">Activity records</p><p class="stat__value" id="activity-total">—</p></article><article class="panel stat"><p class="stat__label">Today</p><p class="stat__value" id="activity-today">—</p></article><article class="panel stat"><p class="stat__label">People involved</p><p class="stat__value" id="activity-actors">—</p></article></section>
+        <section class="panel activity-panel"><div class="portal-panel-head"><div><h2>Recent activity</h2><p class="panel__sub" id="activity-caption">Loading activity…</p></div></div><ol class="admin-activity-list" id="activity-list"></ol></section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

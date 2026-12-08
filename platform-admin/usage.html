@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2563eb">
+  <title>Usage and logins | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script><script type="module" src="/js/platform-usage.js"></script>
+</head>
+<body class="portal-page" data-role="SUPER_ADMIN" data-page="usage">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Platform navigation"><a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a><nav class="sidebar__nav" id="sidebar-nav" aria-label="Platform admin menu"></nav><div class="sidebar__foot" id="school-chip"></div></aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar"><button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button><div class="search"><input id="usage-search" type="search" placeholder="Search activity" aria-label="Search platform activity"></div><span class="topbar__spacer"></span><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button><button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button><div class="user"><button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button><div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div></div></header>
+      <main class="content">
+        <div class="page-head"><div><p class="platform-eyebrow">GLOBAL OPERATIONS</p><h1>Usage and logins</h1><p>Track sign-ins and recent platform activity across schools.</p></div></div>
+        <p class="notice" id="usage-load-error" hidden>Could not load platform usage.</p>
+        <section class="stats platform-stats" aria-label="Platform usage summary"><article class="panel stat"><p class="stat__label">Schools</p><p class="stat__value" id="usage-schools">—</p></article><article class="panel stat"><p class="stat__label">Active users</p><p class="stat__value" id="usage-users">—</p></article><article class="panel stat"><p class="stat__label">Sign-ins today</p><p class="stat__value" id="usage-today">—</p></article><article class="panel stat"><p class="stat__label">Sign-ins this week</p><p class="stat__value" id="usage-week">—</p></article></section>
+        <section class="grid-2 platform-overview-grid">
+          <article class="panel"><div class="platform-panel-head"><div><h2>Sign-ins this week</h2><p class="panel__sub">Daily successful logins across all schools.</p></div><span class="platform-panel-badge">Last 7 days</span></div><div class="platform-bars" id="usage-login-chart" role="img" aria-label="Daily sign-in counts for the last seven days"></div></article>
+          <article class="panel"><div class="platform-panel-head"><div><h2>Recent platform activity</h2><p class="panel__sub" id="usage-activity-summary">Recent school and account changes.</p></div></div><ul class="platform-activity" id="usage-activity"></ul></article>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>Teacher Dashboard | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script>
+  <script type="module" src="/js/teacher-dashboard.js"></script>
+</head>
+<body class="portal-page" data-role="TEACHER" data-page="dashboard">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a>
+      <nav class="sidebar__nav" id="sidebar-nav" aria-label="Teacher menu"></nav>
+      <div class="sidebar__foot" id="school-chip"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button>
+        <div class="search"><input type="search" placeholder="Search teaching tools" aria-label="Search teaching tools" disabled></div>
+        <span class="topbar__spacer"></span>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+        <button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button>
+        <div class="user">
+          <button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button>
+          <div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div>
+        </div>
+      </header>
+      <main class="content">
+        <div class="page-head teacher-page-head">
+          <div><p class="teacher-dashboard-eyebrow" id="teacher-date"></p><h1 id="teacher-greeting">Welcome back</h1><p>Your classes, subjects and teaching day at a glance.</p></div>
+        <div class="page-actions"><a class="btn btn--ghost" href="/teacher/attendance.html">Take attendance</a><a class="btn btn--ghost" href="/teacher/assessments.html">Add assessment</a><button class="btn" id="message-families" type="button">Message families</button></div>
+        </div>
+
+        <p class="teacher-notice" id="teacher-notice" hidden></p>
+
+        <section class="teacher-dashboard-stats" aria-label="Teaching summary">
+          <article class="panel stat"><p class="stat__label">My classes</p><p class="stat__value" id="teacher-class-count">0</p><span class="teacher-stat-caption">Assigned to you</span></article>
+          <article class="panel stat"><p class="stat__label">My subjects</p><p class="stat__value" id="teacher-subject-count">0</p><span class="teacher-stat-caption">In your timetable</span></article>
+          <article class="panel stat"><p class="stat__label">My students</p><p class="stat__value" id="teacher-student-count">0</p><span class="teacher-stat-caption">Across your classes</span></article>
+          <article class="panel stat"><p class="stat__label">Lessons today</p><p class="stat__value" id="teacher-lesson-count">0</p><span class="teacher-stat-caption">Scheduled lessons</span></article>
+        </section>
+
+        <section class="panel teacher-analysis-panel" aria-labelledby="teacher-analysis-title">
+          <div class="teacher-panel-head"><div><h2 id="teacher-analysis-title">Class analysis</h2><p class="panel__sub">Insights from your assigned classes and assessments.</p></div><span class="platform-panel-badge">Class insights</span></div>
+          <div class="teacher-insight-grid">
+            <article class="teacher-insight"><div class="teacher-insight__head"><span>Attendance</span><strong id="teacher-attendance-rate">—</strong></div><div class="teacher-insight__track" role="meter" aria-label="Class attendance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="teacher-attendance-bar"></span></div></article>
+            <article class="teacher-insight"><div class="teacher-insight__head"><span>Assessment completion</span><strong id="teacher-assessment-rate">—</strong></div><div class="teacher-insight__track" role="meter" aria-label="Assessment completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="teacher-assessment-bar"></span></div></article>
+            <article class="teacher-insight"><div class="teacher-insight__head"><span>Average score</span><strong id="teacher-average-score">—</strong></div><div class="teacher-insight__track" role="meter" aria-label="Average class score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="teacher-average-bar"></span></div></article>
+          </div>
+        </section>
+
+        <section class="panel teacher-message-panel" aria-labelledby="teacher-messages-title">
+          <div class="teacher-panel-head"><div><h2 id="teacher-messages-title">School messages</h2><p class="panel__sub">Updates shared by your school admin.</p></div></div>
+          <div id="teacher-school-messages" class="teacher-school-messages"><p class="teacher-empty">Loading school messages…</p></div>
+        </section>
+
+        <section class="teacher-dashboard-grid">
+          <article class="panel teacher-dashboard-panel">
+            <div class="teacher-panel-head"><div><h2>Today’s schedule</h2><p class="panel__sub">Your assigned teaching schedule.</p></div><span class="teacher-live-dot" aria-hidden="true"></span></div>
+            <div class="teacher-agenda" id="teacher-schedule"></div>
+          </article>
+          <article class="panel teacher-dashboard-panel">
+            <div class="teacher-panel-head"><div><h2>My subjects</h2><p class="panel__sub">Subjects assigned to your profile.</p></div><span class="teacher-panel-mark" aria-hidden="true">S</span></div>
+            <div class="teacher-subject-cards" id="teacher-subject-list"></div>
+            <p class="teacher-panel-foot">For changes to your classes or subjects, contact your school administrator.</p>
+          </article>
+          <article class="panel teacher-dashboard-panel teacher-classes-panel">
+            <div class="teacher-panel-head"><div><h2>My classes</h2><p class="panel__sub">Students and groups assigned to you.</p></div><span class="teacher-panel-mark" aria-hidden="true">C</span></div>
+            <div class="table-wrap">
+              <table class="table teacher-dashboard-table"><thead><tr><th scope="col">Class</th><th scope="col">Group</th><th scope="col">Students</th></tr></thead><tbody id="teacher-classes"></tbody></table>
+            </div>
+          </article>
+          <article class="panel teacher-dashboard-panel teacher-tools-panel">
+            <div class="teacher-panel-head"><div><h2>Teaching tools</h2><p class="panel__sub">Your everyday classroom tasks.</p></div><span class="teacher-panel-mark" aria-hidden="true">↗</span></div>
+            <a class="teacher-tool-link" href="/teacher/attendance.html"><span class="teacher-tool-icon">✓</span><span><strong>Attendance</strong><small>Record attendance for assigned events</small></span><span class="teacher-tool-arrow">›</span></a>
+            <a class="teacher-tool-link" href="/teacher/assessments.html"><span class="teacher-tool-icon">✎</span><span><strong>Assessments</strong><small>Prepare and review class work</small></span><span class="teacher-tool-arrow">›</span></a>
+            <a class="teacher-tool-link" href="/teacher/results.html"><span class="teacher-tool-icon">▤</span><span><strong>Compile results</strong><small>Enter scores for your subjects</small></span><span class="teacher-tool-arrow">›</span></a>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog class="student-dialog" id="family-notice-dialog" aria-labelledby="family-notice-title">
+    <form class="student-dialog__inner notice-dialog-inner" id="family-notice-form" novalidate>
+      <div class="student-dialog__head">
+        <div><p class="student-dialog__eyebrow">CLASS COMMUNICATION</p><h2 id="family-notice-title">Message families</h2><p>Share a class update or meeting notice with linked families.</p></div>
+        <button class="student-dialog__close" id="close-family-notice" type="button" aria-label="Close form">×</button>
+      </div>
+      <div class="notice-form-grid">
+        <label class="notice-field"><span>Notice type</span><select id="family-notice-type"><option>Announcement</option><option>Performance</option><option>Meeting</option></select></label>
+        <label class="notice-field"><span>Class</span><select id="family-notice-class"><option value="">Choose your class</option></select></label>
+        <div class="notice-meeting-fields notice-field--wide" id="family-meeting-fields" hidden>
+          <label class="notice-field"><span>Meeting date</span><input id="family-meeting-date" type="date"></label>
+          <label class="notice-field"><span>Meeting time</span><input id="family-meeting-time" type="time"></label>
+        </div>
+        <label class="notice-field notice-field--wide"><span>Title</span><input id="family-notice-subject" type="text" maxlength="100" placeholder="A helpful subject for families"></label>
+        <label class="notice-field notice-field--wide"><span>Message</span><textarea id="family-notice-message" rows="5" maxlength="1200" placeholder="Write a clear update for this class’s families."></textarea></label>
+      </div>
+      <p class="form-note" id="family-notice-error" role="status" aria-live="polite"></p>
+      <div class="student-dialog__actions"><button class="btn btn--ghost" id="cancel-family-notice" type="button">Cancel</button><button class="btn" type="submit">Send update</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

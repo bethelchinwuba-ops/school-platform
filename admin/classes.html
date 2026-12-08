@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classes | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script><script type="module" src="/js/admin-classes.js"></script>
+</head>
+<body class="portal-page" data-role="SCHOOL_ADMIN" data-page="classes">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"><a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a><nav class="sidebar__nav" id="sidebar-nav" aria-label="Admin menu"></nav><div class="sidebar__foot" id="school-chip"></div></aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar"><button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button><div class="search"><input type="search" placeholder="Search classes" aria-label="Search classes" disabled></div><span class="topbar__spacer"></span><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button><button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button><div class="user"><button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button><div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div></div></header>
+      <main class="content">
+        <div class="page-head"><div><h1>Classes</h1><p>Create class groups and streams for your school.</p></div><div class="page-actions"><button class="btn" id="add-class" type="button">Add class</button></div></div>
+        <p class="student-page-note">Classes created here appear in the student enrolment form.</p>
+        <p class="notice" id="classes-load-error" hidden></p>
+        <section class="class-summary" aria-label="Class summary"><article class="panel stat"><p class="stat__label">All classes</p><p class="stat__value" id="class-total">0</p></article><article class="panel stat"><p class="stat__label">Junior classes</p><p class="stat__value" id="junior-total">0</p></article><article class="panel stat"><p class="stat__label">Senior classes</p><p class="stat__value" id="senior-total">0</p></article></section>
+        <section class="panel"><div class="class-tools"><div><h2>Class list</h2><p class="panel__sub" id="class-caption">Your school’s class groups.</p></div><label class="class-filter-wrap" for="class-section-filter"><span class="student-field__optional">Show</span><select id="class-section-filter"><option value="">All groups</option><option value="JUNIOR">Junior</option><option value="SENIOR">Senior</option></select></label></div>
+          <div class="table-wrap"><table class="table class-table"><thead><tr><th scope="col">Class</th><th scope="col">Group</th><th scope="col">Stream</th><th scope="col">Students</th><th scope="col">Actions</th></tr></thead><tbody id="classes-body"></tbody></table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog class="student-dialog class-dialog" id="class-dialog" aria-labelledby="class-dialog-title">
+    <form class="student-dialog__inner" id="class-form" novalidate>
+      <div class="student-dialog__head"><div><p class="student-dialog__eyebrow">SCHOOL SETUP</p><h2 id="class-dialog-title">Add a class</h2><p>Choose the class level and stream so student numbers are assigned correctly.</p></div><button class="student-dialog__close" id="close-class-dialog" type="button" aria-label="Close form">×</button></div>
+      <input id="class-id" type="hidden">
+      <section class="student-form-section"><div class="student-form-grid student-form-grid--two">
+        <div class="student-field"><label for="class-name">Class name</label><input id="class-name" placeholder="For example, JSS 1A" maxlength="50" required><p class="field__error" id="class-name-error"></p></div>
+        <div class="student-field"><label for="class-section">Class group</label><select id="class-section"><option value="JUNIOR">Junior</option><option value="SENIOR">Senior</option></select><p class="field__error"></p></div>
+        <div class="student-field" id="stream-field" hidden><label for="class-stream">Senior stream</label><select id="class-stream"><option value="">Choose a stream</option><option value="SCI">Science</option><option value="ART">Arts</option><option value="COM">Commercial</option></select><p class="field__error" id="class-stream-error"></p></div>
+      </div></section>
+      <p class="form-note" id="class-form-note" role="status" aria-live="polite"></p>
+      <div class="student-dialog__actions"><button class="btn btn--ghost" id="cancel-class-dialog" type="button">Cancel</button><button class="btn" type="submit">Save class</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Link a child | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/auth.css">
+  <script src="/js/theme.js"></script>
+  <script src="/js/parent-link.js" defer></script>
+</head>
+<body class="auth-page">
+  <main class="auth">
+    <section class="auth__welcome">
+      <a class="brand" href="/index.html">
+        <img src="/assets/logo.svg" alt="" width="32" height="32">
+        <span>School Platform</span>
+      </a>
+      <div>
+        <h1>Connect your <span class="accent">family</span></h1>
+        <p>Enter the private link code provided by your child’s school.</p>
+      </div>
+      <a class="back" href="/signin.html">← Sign out</a>
+    </section>
+    <form class="auth__form" id="parent-link-form" novalidate>
+      <h2>Add a child</h2>
+      <p class="muted">You can add more children from your family dashboard.</p>
+      <div class="field">
+        <label for="parent-name">Your name</label>
+        <input id="parent-name" type="text" autocomplete="name" minlength="2" maxlength="100" required>
+      </div>
+      <div class="field">
+        <label for="family-code">Family link code</label>
+        <input id="family-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="14" placeholder="FAM-XXXXXXXXXX" required>
+      </div>
+      <p class="form-note" id="parent-link-error" role="status" aria-live="polite"></p>
+      <button class="btn" id="link-child" type="submit">Link child</button>
+    </form>
+  </main>
+</body>
+</html>

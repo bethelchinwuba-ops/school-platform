@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2563eb">
+  <title>Class timetable | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script><script type="module" src="/js/admin-timetable.js"></script>
+</head>
+<body class="portal-page" data-role="SCHOOL_ADMIN" data-page="timetable">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"><a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a><nav class="sidebar__nav" id="sidebar-nav" aria-label="Admin menu"></nav><div class="sidebar__foot" id="school-chip"></div></aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar"><button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button><div class="search"><input type="search" placeholder="Class timetable" aria-label="Class timetable" disabled></div><span class="topbar__spacer"></span><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button><button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button><div class="user"><button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button><div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div></div></header>
+      <main class="content">
+        <div class="page-head"><div><h1>Class timetable</h1><p>Set lesson subjects, teachers, rooms and time slots for each class.</p></div></div>
+        <p class="student-page-note">Teachers see their assigned lessons on the dashboard. Conflicting class or teacher times are blocked.</p>
+        <p class="notice" id="timetable-error" hidden></p>
+        <form class="panel timetable-form" id="timetable-form" novalidate>
+          <div class="settings-section__head"><div><h2>Add a lesson</h2><p class="panel__sub">A scheduled lesson needs a class, subject, teacher and time.</p></div><span class="settings-section__icon" aria-hidden="true">◷</span></div>
+          <div class="student-form-grid student-form-grid--three">
+            <div class="student-field"><label for="lesson-class">Class</label><select id="lesson-class" required><option value="">Choose a class</option></select></div>
+            <div class="student-field"><label for="lesson-subject">Subject</label><select id="lesson-subject" required><option value="">Choose a subject</option></select></div>
+            <div class="student-field"><label for="lesson-teacher">Teacher</label><select id="lesson-teacher" required><option value="">Choose a teacher</option></select></div>
+            <div class="student-field"><label for="lesson-day">Day</label><select id="lesson-day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></div>
+            <div class="student-field"><label for="lesson-start">Starts</label><input id="lesson-start" type="time" value="08:00" required></div>
+            <div class="student-field"><label for="lesson-end">Ends</label><input id="lesson-end" type="time" value="08:40" required></div>
+            <div class="student-field"><label for="lesson-room">Room</label><input id="lesson-room" maxlength="60" placeholder="For example, Room 4"></div>
+          </div>
+          <p class="form-note" id="timetable-form-note" role="status" aria-live="polite"></p>
+          <div class="settings-actions"><button class="btn" type="submit" id="save-lesson">Add to timetable</button></div>
+        </form>
+        <section class="panel timetable-list-panel"><div class="class-tools"><div><h2>Weekly timetable</h2><p class="panel__sub" id="timetable-summary">Lessons saved in this browser.</p></div><div class="student-tools timetable-filters"><select id="timetable-day-filter" aria-label="Filter by day"><option value="">All school days</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select><select id="timetable-class-filter" aria-label="Filter by class"><option value="">All classes</option></select></div></div>
+          <div class="table-wrap"><table class="table timetable-table"><thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Subject</th><th scope="col">Teacher</th><th scope="col">Room</th><th scope="col">Action</th></tr></thead><tbody id="timetable-body"><tr><td class="table-empty" colspan="7">Loading timetable…</td></tr></tbody></table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

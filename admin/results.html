@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script>
+  <script type="module" src="/js/admin-results.js"></script>
+</head>
+<body class="portal-page" data-role="SCHOOL_ADMIN" data-page="results">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a>
+      <nav class="sidebar__nav" id="sidebar-nav" aria-label="Admin menu"></nav>
+      <div class="sidebar__foot" id="school-chip"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button>
+        <div class="search"><input id="results-search" type="search" placeholder="Search students or classes" aria-label="Search results"></div>
+        <span class="topbar__spacer"></span>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+        <button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button>
+        <div class="user">
+          <button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button>
+          <div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div>
+        </div>
+      </header>
+      <main class="content">
+        <div class="page-head"><div><h1>Results</h1><p>Review published student reports and see which records are still waiting.</p></div></div>
+        <p class="notice" id="results-error" hidden>Could not load result records. Please refresh the page.</p>
+        <section class="stats results-summary" aria-label="Result publication summary">
+          <article class="panel stat"><p class="stat__label">Students</p><p class="stat__value" id="results-student-count">0</p></article>
+          <article class="panel stat"><p class="stat__label">Published reports</p><p class="stat__value" id="results-published-count">0</p></article>
+          <article class="panel stat"><p class="stat__label">Awaiting publication</p><p class="stat__value" id="results-pending-count">0</p></article>
+          <article class="panel stat"><p class="stat__label">Published average</p><p class="stat__value" id="results-average">—</p></article>
+        </section>
+        <section class="panel results-panel result-review-panel">
+          <div class="results-toolbar"><div><h2>Teacher submissions</h2><p class="panel__sub">Review submitted marks before they become visible to students and families.</p></div></div>
+          <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Class and subject</th><th scope="col">Teacher</th><th scope="col">Term</th><th scope="col">Students</th><th scope="col">Submitted</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead><tbody id="teacher-submissions-body"><tr><td colspan="7" class="table-empty">Loading teacher submissions…</td></tr></tbody></table></div>
+        </section>
+        <section class="panel results-panel">
+          <div class="results-toolbar"><div><h2>Student reports</h2><p class="panel__sub">Students and families see a report only after the school publishes it.</p></div><label class="results-filter"><span>Class</span><select id="results-class-filter"><option value="">All classes</option></select></label></div>
+          <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Student</th><th scope="col">Class</th><th scope="col">Latest report</th><th scope="col">Average</th><th scope="col">Status</th><th scope="col">Report</th></tr></thead><tbody id="results-body"></tbody></table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog class="student-dialog" id="report-dialog" aria-labelledby="report-dialog-title">
+    <div class="student-dialog__inner results-dialog-inner">
+      <div class="student-dialog__head">
+        <div><p class="student-dialog__eyebrow">PUBLISHED REPORT</p><h2 id="report-dialog-title">Student report</h2><p id="report-dialog-caption"></p></div>
+        <button class="student-dialog__close" id="close-report" type="button" aria-label="Close report">×</button>
+      </div>
+      <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Subject</th><th scope="col">Coursework</th><th scope="col">Exam</th><th scope="col">Total</th><th scope="col">Grade</th><th scope="col">Remark</th></tr></thead><tbody id="report-subjects"></tbody></table></div>
+      <div class="results-dialog-summary"><span>Average score</span><strong id="report-average">—</strong></div>
+      <div class="student-dialog__actions"><button class="btn" id="close-report-action" type="button">Done</button></div>
+    </div>
+  </dialog>
+</body>
+</html>

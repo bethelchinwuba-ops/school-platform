@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notices and meetings | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script>
+  <script type="module" src="/js/admin-notices.js"></script>
+</head>
+<body class="portal-page" data-role="SCHOOL_ADMIN" data-page="notices">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a>
+      <nav class="sidebar__nav" id="sidebar-nav" aria-label="Admin menu"></nav>
+      <div class="sidebar__foot" id="school-chip"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button>
+        <div class="search"><input type="search" placeholder="Search school notices (coming soon)" aria-label="Search notices" disabled></div>
+        <span class="topbar__spacer"></span>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+        <button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button>
+        <div class="user">
+          <button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button>
+          <div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div>
+        </div>
+      </header>
+      <main class="content">
+        <div class="page-head">
+          <div><h1>Notices and meetings</h1><p>Send a clear school update to families, teachers, or both.</p></div>
+          <div class="page-actions"><button class="btn" id="add-notice" type="button">Create notice</button></div>
+        </div>
+        <p class="notice" id="notices-error" hidden></p>
+        <p class="student-page-note">Published messages appear in the relevant family or teacher portal.</p>
+        <section class="stats notice-summary" aria-label="Notice summary">
+          <article class="panel stat"><p class="stat__label">Published notices</p><p class="stat__value" id="notice-count">0</p></article>
+          <article class="panel stat"><p class="stat__label">Upcoming meetings</p><p class="stat__value" id="meeting-count">0</p></article>
+          <article class="panel stat"><p class="stat__label">Progress updates</p><p class="stat__value" id="performance-count">0</p></article>
+          <article class="panel stat"><p class="stat__label">Family audience</p><p class="stat__value">Parents</p></article>
+        </section>
+        <section class="notice-feed" id="notice-feed" aria-live="polite">
+          <article class="panel table-empty">Loading school notices…</article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog class="student-dialog" id="notice-dialog" aria-labelledby="notice-dialog-title">
+    <form class="student-dialog__inner notice-dialog-inner" id="notice-form" novalidate>
+      <div class="student-dialog__head">
+        <div><p class="student-dialog__eyebrow">SCHOOL COMMUNICATION</p><h2 id="notice-dialog-title">Create a notice</h2><p>Choose the people who should receive this update.</p></div>
+        <button class="student-dialog__close" id="close-notice" type="button" aria-label="Close notice form">×</button>
+      </div>
+      <div class="notice-form-grid">
+        <label class="notice-field notice-field--wide"><span>Notice title</span><input id="notice-title" type="text" maxlength="100" placeholder="A clear, helpful subject" required></label>
+        <label class="notice-field"><span>Message type</span><select id="notice-type"><option>Announcement</option><option>Performance</option><option>Meeting</option></select></label>
+        <label class="notice-field"><span>Send to</span><select id="notice-audience"><option value="All families">All families</option><option value="Selected class">Selected class families</option><option value="All teachers">All teachers</option><option value="Everyone">Teachers and families</option></select></label>
+        <label class="notice-field notice-field--wide" id="notice-class-field" hidden><span>Class group</span><select id="notice-class"><option value="">Choose a class</option></select></label>
+        <div class="notice-meeting-fields notice-field--wide" id="meeting-fields" hidden>
+          <label class="notice-field"><span>Meeting date</span><input id="meeting-date" type="date"></label>
+          <label class="notice-field"><span>Meeting time</span><input id="meeting-time" type="time"></label>
+        </div>
+        <label class="notice-field notice-field--wide"><span>Message</span><textarea id="notice-message" rows="5" maxlength="1200" placeholder="Write a clear message for the selected people." required></textarea></label>
+      </div>
+      <p class="form-note" id="notice-form-error" role="status" aria-live="polite"></p>
+      <div class="student-dialog__actions"><button class="btn btn--ghost" id="cancel-notice" type="button">Cancel</button><button class="btn" type="submit">Publish notice</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

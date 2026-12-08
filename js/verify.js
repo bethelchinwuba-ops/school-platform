@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = window.location.origin;
 const CODE_LIFETIME = 5 * 60;
 const RESEND_WAIT = 30;
 
@@ -12,11 +12,37 @@ const timerEl = document.getElementById("timer");
 const resendBtn = document.getElementById("resend");
 const resendWait = document.getElementById("resend-wait");
 const doneEl = document.getElementById("done");
-const demoEl = document.getElementById("demo");
 const emailMasked = document.getElementById("email-masked");
+
+function getDeviceId() {
+  let deviceId = localStorage.getItem("schoolPlatformDeviceId");
+  if (!deviceId) {
+    const bytes = crypto.getRandomValues(new Uint8Array(24));
+    deviceId = [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+    localStorage.setItem("schoolPlatformDeviceId", deviceId);
+  }
+  return deviceId;
+}
 
 const email = sessionStorage.getItem("pendingEmail");
 const verificationNotice = sessionStorage.getItem("verificationNotice");
+const loginFlow = new URLSearchParams(window.location.search).get("flow") === "login";
+let loginChallenge = sessionStorage.getItem("pendingLoginChallenge");
+const hasPendingFlow = () => Boolean(email) && (!loginFlow || Boolean(loginChallenge));
+
+if (loginFlow) {
+  document.title = "Confirm sign in | School Platform";
+  const headline = document.getElementById("verify-headline");
+  const accent = document.createElement("span");
+  accent.className = "accent";
+  accent.textContent = "sign in";
+  headline.replaceChildren(document.createTextNode("Confirm your "), accent);
+  document.getElementById("verify-description").textContent = "Enter the one-time code to finish signing in to your school account.";
+  document.getElementById("verify-back").href = "signin.html";
+  document.getElementById("verify-back").textContent = "← Back to sign in";
+  document.getElementById("verify-form-title").textContent = "Enter your one-time code";
+  document.getElementById("verify-message-prefix").textContent = "We sent a sign-in code to";
+}
 
 let secondsLeft = CODE_LIFETIME;
 let resendLeft = RESEND_WAIT;
@@ -33,23 +59,19 @@ function maskEmail(value) {
   return parts[0].charAt(0) + "***@" + parts[1];
 }
 
-if (email) {
+if (hasPendingFlow()) {
   emailMasked.textContent = maskEmail(email);
 } else {
-  errorEl.textContent = "No pending email found. Please register again.";
+  errorEl.textContent = loginFlow ? "This sign-in code is no longer active. Return to sign in and try again." : "No pending email found. Please register again.";
   verifyBtn.disabled = true;
   resendBtn.disabled = true;
   setBoxesDisabled(true);
 }
 
-if (verificationNotice) {
+if (verificationNotice && !loginFlow) {
   doneEl.textContent =
     "Your account was created, but the first verification email could not be sent. Wait for the resend option and request another code.";
   sessionStorage.removeItem("verificationNotice");
-}
-
-if (demoEl) {
-  demoEl.textContent = "";
 }
 
 function getCode() {
@@ -78,7 +100,7 @@ function showError(message) {
 
 function refreshButton() {
   verifyBtn.disabled =
-    !email ||
+    !hasPendingFlow() ||
     busy ||
     verified ||
     secondsLeft <= 0 ||
@@ -128,7 +150,7 @@ function startResendWait() {
 
     if (resendLeft <= 0) {
       clearInterval(resendId);
-      resendBtn.disabled = verified || busy;
+      resendBtn.disabled = verified || busy || !hasPendingFlow();
       resendWait.textContent = "";
     } else {
       resendWait.textContent = `(${resendLeft}s)`;
@@ -209,7 +231,7 @@ boxes.forEach((box, index) => {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  if (!email || busy || verified || secondsLeft <= 0) return;
+  if (!hasPendingFlow() || busy || verified || secondsLeft <= 0) return;
 
   const code = getCode();
 
@@ -224,12 +246,13 @@ form.addEventListener("submit", async (event) => {
   clearError();
 
   try {
-    const response = await fetch(`${API_URL}/api/auth/verify-email`, {
+    const response = await fetch(`${API_URL}${loginFlow ? "/api/auth/verify-login" : "/api/auth/verify-email"}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "x-device-id": getDeviceId(),
       },
-      body: JSON.stringify({ email, code }),
+      body: JSON.stringify(loginFlow ? { email, challengeId: loginChallenge, code } : { email, code }),
     });
 
     const data = await response.json();
@@ -237,6 +260,18 @@ form.addEventListener("submit", async (event) => {
     if (!response.ok) {
       showError(data.error || "Verification failed. Please try again.");
       clearBoxes();
+      return;
+    }
+
+    if (loginFlow) {
+      if (!data.token) {
+        showError("The code was accepted, but the server sent no sign-in session. The login route needs checking.");
+        return;
+      }
+      sessionStorage.setItem("authToken", data.token);
+      sessionStorage.setItem("authUser", JSON.stringify(data.user || {}));
+      ["pendingEmail", "pendingLoginChallenge", "verificationNotice"].forEach((key) => sessionStorage.removeItem(key));
+      window.location.href = "dashboard.html";
       return;
     }
 
@@ -271,7 +306,7 @@ form.addEventListener("submit", async (event) => {
 
 // Request another verification email.
 resendBtn.addEventListener("click", async () => {
-  if (!email || busy || verified || resendLeft > 0) return;
+  if (!hasPendingFlow() || busy || verified || resendLeft > 0) return;
 
   busy = true;
   resendBtn.disabled = true;
@@ -280,13 +315,14 @@ resendBtn.addEventListener("click", async () => {
 
   try {
     const response = await fetch(
-      `${API_URL}/api/auth/resend-verification`,
+      `${API_URL}${loginFlow ? "/api/auth/resend-login-code" : "/api/auth/resend-verification"}`,
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          "x-device-id": getDeviceId(),
         },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify(loginFlow ? { email, challengeId: loginChallenge } : { email }),
       }
     );
 
@@ -295,6 +331,11 @@ resendBtn.addEventListener("click", async () => {
     if (!response.ok) {
       showError(data.error || "Unable to request another code.");
       return;
+    }
+
+    if (loginFlow && data.challengeId) {
+      loginChallenge = data.challengeId;
+      sessionStorage.setItem("pendingLoginChallenge", loginChallenge);
     }
 
     clearBoxes();
@@ -308,13 +349,13 @@ resendBtn.addEventListener("click", async () => {
     showError("Could not reach the server. Please try again.");
   } finally {
     busy = false;
-    resendBtn.disabled = verified || resendLeft > 0;
+    resendBtn.disabled = !hasPendingFlow() || verified || resendLeft > 0;
     refreshButton();
   }
 });
 
 // Initial page setup.
-if (email) {
+if (hasPendingFlow()) {
   startTimer();
   startResendWait();
 

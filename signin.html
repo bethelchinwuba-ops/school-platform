@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | School Platform</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <script src="js/theme.js"></script>
+  <script src="js/signin.js" defer></script>
+</head>
+<body class="auth-page">
+
+  <button class="icon-btn auth-theme" id="theme-toggle" aria-label="Switch theme">◐</button>
+
+  <main class="auth">
+    <section class="auth__welcome">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="" width="32" height="32">
+        <span>School Platform</span>
+      </a>
+      <div>
+        <h1>Welcome <span class="accent">back</span></h1>
+        <p>Sign in to see attendance, results and progress.</p>
+      </div>
+      <a class="back" href="index.html">← Back to home</a>
+    </section>
+
+    <form class="auth__form" id="signin-form" novalidate>
+      <h2>Sign in</h2>
+      <p class="auth-hint">After sign-in, your account opens its assigned school portal.</p>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="Enter your email address" autocomplete="username">
+        <p class="field__error" id="email-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="password">Password <span class="muted">Optional for email code sign-in</span></label>
+        <div class="pw">
+          <input id="password" type="password" placeholder="Your password" autocomplete="current-password">
+          <button type="button" class="pw__toggle" id="pw-toggle" aria-label="Show password">Show</button>
+        </div>
+        <p class="field__error" id="password-error"></p>
+      </div>
+
+      <a class="forgot" href="forgot.html">Forgot password?</a>
+
+      <div class="auth-divider"><span>or continue with</span></div>
+      <div class="social-signin">
+        <button class="social-btn" type="button" data-provider="Google"><span class="social-mark social-mark--google" aria-hidden="true">G</span><span>Google</span></button>
+        <button class="social-btn" type="button" data-provider="Apple"><span class="social-mark social-mark--apple" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.4 12.9c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8s-1.8-.8-3-.8c-1.5 0-2.9.9-3.7 2.2-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-.9 2.8-2.1.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.6-1-2.6-3.9ZM14.2 6.5c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.8 1.1.1 2.1-.5 2.8-1.2Z"/></svg></span><span>Apple</span></button>
+      </div>
+
+      <button class="btn" id="submit" type="submit">Sign in</button>
+      <p class="auth__switch">New school? <a href="register.html">Register your school</a></p>
+      <p class="form-note" id="form-note" aria-live="polite"></p>
+    </form>
+  </main>
+
+</body>
+</html>

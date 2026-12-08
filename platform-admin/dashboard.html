@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>Platform overview | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script>
+  <script type="module" src="/js/platform-dashboard.js"></script>
+</head>
+<body class="portal-page" data-role="SUPER_ADMIN" data-page="dashboard">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Platform navigation">
+      <a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a>
+      <nav class="sidebar__nav" id="sidebar-nav" aria-label="Platform admin menu"></nav>
+      <div class="sidebar__foot" id="school-chip"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button>
+        <div class="search"><input type="search" placeholder="Search schools (coming soon)" aria-label="Search schools" disabled></div>
+        <span class="topbar__spacer"></span>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+        <button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button>
+        <div class="user">
+          <button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button>
+          <div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div>
+        </div>
+      </header>
+      <main class="content">
+        <div class="page-head">
+          <div><p class="platform-eyebrow">GLOBAL OPERATIONS</p><h1>Platform overview</h1><p>See how schools and people are using the whole platform.</p></div>
+          <div class="page-actions"><a class="btn btn--ghost" href="/platform-admin/schools.html">Browse schools</a><span class="platform-range">Last 7 days <span aria-hidden="true">⌄</span></span></div>
+        </div>
+        <p class="notice" id="platform-load-error" hidden>Could not load the overview. Please refresh the page.</p>
+
+        <section class="stats platform-stats" aria-label="Platform summary">
+          <article class="panel stat"><p class="stat__label">Schools</p><p class="stat__value" id="platform-school-count">—</p><span class="platform-stat-foot">Registered on the platform</span></article>
+          <article class="panel stat"><p class="stat__label">Active users</p><p class="stat__value" id="platform-user-count">—</p><span class="platform-stat-foot">Across all school accounts</span></article>
+          <article class="panel stat"><p class="stat__label">Sign-ins today</p><p class="stat__value" id="platform-login-count">—</p><span class="platform-stat-foot">Successful account sign-ins</span></article>
+          <article class="panel stat"><p class="stat__label">New schools</p><p class="stat__value" id="platform-new-school-count">—</p><span class="platform-stat-foot">Added this month</span></article>
+        </section>
+
+        <section class="grid-2 platform-overview-grid">
+          <article class="panel">
+            <div class="platform-panel-head"><div><h2>Sign-ins this week</h2><p class="panel__sub">Daily successful logins across all schools.</p></div><span class="platform-panel-badge">7 days</span></div>
+            <div class="platform-bars" id="platform-login-chart" role="img" aria-label="Daily sign-in counts for the last seven days"></div>
+          </article>
+          <article class="panel">
+            <h2>Platform activity</h2><p class="panel__sub">Recent account and school updates.</p>
+            <ul class="platform-activity" id="platform-activity"></ul>
+          </article>
+        </section>
+
+        <section class="panel platform-schools-panel">
+          <div class="platform-panel-head"><div><h2>Recently active schools</h2><p class="panel__sub">A quick view across the school network.</p></div><a class="btn btn--ghost" href="/platform-admin/schools.html">View all schools</a></div>
+          <div class="table-wrap"><table class="table"><thead><tr><th scope="col">School</th><th scope="col">Location</th><th scope="col">Students</th><th scope="col">Staff</th><th scope="col">Status</th><th scope="col">Last active</th></tr></thead><tbody id="platform-schools"></tbody></table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2563eb">
+  <title>Attendance sessions | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script><script type="module" src="/js/teacher-attendance.js"></script>
+</head>
+<body class="portal-page" data-role="TEACHER" data-page="attendance">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"><a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a><nav class="sidebar__nav" id="sidebar-nav" aria-label="Teacher menu"></nav><div class="sidebar__foot" id="school-chip"></div></aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar"><button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button><div class="search"><input type="search" placeholder="Attendance events" aria-label="Attendance events" disabled></div><span class="topbar__spacer"></span><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button><button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button><div class="user"><button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button><div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div></div></header>
+      <main class="content">
+        <div class="page-head"><div><h1>Attendance sessions</h1><p>Take the registers assigned to you by the school admin.</p></div></div>
+        <p class="student-page-note">You can only view and submit the classes assigned to your teacher account.</p>
+        <p class="notice" id="teacher-attendance-error" hidden></p>
+        <section class="teacher-attendance-events" id="teacher-attendance-events"><article class="panel table-empty">Loading your assigned registers…</article></section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

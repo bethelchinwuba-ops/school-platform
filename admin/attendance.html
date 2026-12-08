@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attendance | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script>
+  <script type="module" src="/js/admin-attendance.js"></script>
+</head>
+<body class="portal-page" data-role="SCHOOL_ADMIN" data-page="attendance">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a>
+      <nav class="sidebar__nav" id="sidebar-nav" aria-label="Admin menu"></nav>
+      <div class="sidebar__foot" id="school-chip"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button>
+        <div class="search"><input type="search" placeholder="Search attendance (coming soon)" aria-label="Search attendance" disabled></div>
+        <span class="topbar__spacer"></span>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+        <button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button>
+        <div class="user">
+          <button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button>
+          <div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div>
+        </div>
+      </header>
+      <main class="content">
+        <div class="page-head"><div><h1>Attendance</h1><p>Review registers and create events for teachers to take attendance.</p></div><div class="page-actions"><a class="btn" href="/admin/attendance-events.html">Create attendance event</a></div></div>
+        <p class="notice" id="attendance-error" hidden></p>
+        <section class="stats attendance-summary" aria-label="Attendance totals">
+          <article class="panel stat"><p class="stat__label">Present</p><p class="stat__value" id="present-count">0</p></article>
+          <article class="panel stat"><p class="stat__label">Late</p><p class="stat__value" id="late-count">0</p></article>
+          <article class="panel stat"><p class="stat__label">Absent</p><p class="stat__value" id="absent-count">0</p></article>
+          <article class="panel stat"><p class="stat__label">Not marked</p><p class="stat__value" id="unmarked-count">0</p></article>
+        </section>
+        <section class="panel attendance-register">
+          <div class="attendance-toolbar">
+            <div><h2>Class register</h2><p class="panel__sub" id="attendance-caption">Choose a class and date to begin.</p></div>
+            <div class="attendance-filters">
+              <label class="attendance-filter"><span>Class</span><select id="attendance-class"><option value="">Loading classes…</option></select></label>
+              <label class="attendance-filter"><span>School date</span><input id="attendance-date" type="date"></label>
+            </div>
+          </div>
+          <div class="attendance-actions"><button class="btn btn--ghost" id="mark-all-present" type="button">Mark all present</button><button class="btn" id="save-attendance" type="button">Save register</button></div>
+          <div class="table-wrap"><table class="table attendance-table"><thead><tr><th scope="col">Student</th><th scope="col">Admission number</th><th scope="col">Attendance status</th></tr></thead><tbody id="attendance-body"><tr><td class="table-empty" colspan="3">Loading the class register…</td></tr></tbody></table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

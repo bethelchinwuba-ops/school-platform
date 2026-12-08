@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>My dashboard | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script>
+  <script type="module" src="/js/student-dashboard.js"></script>
+</head>
+<body class="portal-page" data-role="STUDENT" data-page="dashboard">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a>
+      <nav class="sidebar__nav" id="sidebar-nav" aria-label="Student menu"></nav>
+      <div class="sidebar__foot" id="school-chip"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button>
+        <div class="search"><input type="search" placeholder="Search (coming soon)" aria-label="Search" disabled></div>
+        <span class="topbar__spacer"></span>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+        <button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button>
+        <div class="user">
+          <button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span>
+          </button>
+          <div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">My profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div>
+        </div>
+      </header>
+      <main class="content">
+        <div class="page-head">
+          <div><p class="student-term" id="student-term"></p><h1>Hello, <span id="student-name">student</span></h1><p>Here’s a quick look at your school week.</p></div>
+          <div class="student-class-chip" id="student-class">Your class</div>
+        </div>
+        <p class="notice" id="load-error" hidden>Could not load your dashboard. Please refresh the page.</p>
+        <section class="stats student-summary" aria-label="Your progress">
+          <article class="panel stat"><p class="stat__label">Attendance</p><p class="stat__value" id="attendance-stat">—</p><p class="student-stat-note">This term</p></article>
+          <article class="panel stat"><p class="stat__label">Last term average</p><p class="stat__value" id="average-stat">—</p><p class="student-stat-note">Most recent published results</p></article>
+          <article class="panel stat"><p class="stat__label">Last term position</p><p class="stat__value" id="position-stat">—</p><p class="student-stat-note">Most recent published results</p></article>
+        </section>
+        <section class="grid-2 grid-2--even student-grid">
+          <article class="panel">
+            <div class="student-panel-head"><div><h2>Last term results</h2><p class="panel__sub" id="result-term-label">Most recent published report.</p></div><span class="student-panel-icon" aria-hidden="true">↗</span></div>
+            <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Subject</th><th scope="col">Total</th><th scope="col">Grade</th><th scope="col">Remark</th></tr></thead><tbody id="results-body"></tbody></table></div>
+          </article>
+          <article class="panel">
+            <div class="student-panel-head"><div><h2>Today’s timetable</h2><p class="panel__sub">Your classes for today.</p></div><span class="student-panel-icon" aria-hidden="true">◷</span></div>
+            <ol class="student-timetable" id="timetable"></ol>
+          </article>
+        </section>
+        <section class="grid-2 grid-2--even student-grid">
+          <article class="panel"><h2>Things to remember</h2><p class="panel__sub">A little planning goes a long way.</p><ul class="student-reminders" id="reminders"></ul></article>
+          <article class="panel"><h2>Attendance this term</h2><p class="panel__sub">Keep showing up and doing your best.</p><div class="student-attendance" id="attendance-detail"></div></article>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

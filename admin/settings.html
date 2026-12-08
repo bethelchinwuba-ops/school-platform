@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>School settings | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script>
+  <script type="module" src="/js/admin-settings.js"></script>
+</head>
+<body class="portal-page" data-role="SCHOOL_ADMIN" data-page="settings">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a>
+      <nav class="sidebar__nav" id="sidebar-nav" aria-label="Admin menu"></nav>
+      <div class="sidebar__foot" id="school-chip"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button>
+        <div class="search"><input id="settings-search" type="search" placeholder="Search school settings" aria-label="Search school settings"></div>
+        <span class="topbar__spacer"></span>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+        <button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button>
+        <div class="user">
+          <button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button>
+          <div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div>
+        </div>
+      </header>
+      <main class="content">
+        <div class="page-head"><div><h1>School settings</h1><p>Keep the school profile and student sign-in domain up to date.</p></div></div>
+        <p class="student-page-note">School profile details and academic preferences.</p>
+        <p class="settings-search-empty" id="settings-search-empty" hidden>No school settings match that search.</p>
+        <form class="panel settings-panel" id="school-settings-form" novalidate>
+          <section class="settings-section" data-search="school profile name type abbreviation" aria-labelledby="profile-heading">
+            <div class="settings-section__head"><div><h2 id="profile-heading">School profile</h2><p class="panel__sub">The name and location shown across your school workspace.</p></div><span class="settings-section__icon" aria-hidden="true">S</span></div>
+            <div class="student-form-grid student-form-grid--two">
+              <div class="student-field student-field--wide"><label for="setting-school-name">School name</label><input id="setting-school-name" maxlength="100" autocomplete="organization" required><p class="field__error" id="setting-school-name-error"></p></div>
+              <div class="student-field"><label for="setting-school-type">School type</label><select id="setting-school-type"><option>Secondary school</option><option>Primary school</option><option>Primary and secondary school</option></select></div>
+              <div class="student-field"><label for="setting-abbreviation">School abbreviation</label><input id="setting-abbreviation" maxlength="10" autocomplete="off" required><p class="field__error" id="setting-abbreviation-error"></p></div>
+            </div>
+          </section>
+          <section class="settings-section" data-search="school location country nigeria state fct city area" aria-labelledby="location-heading">
+            <div class="settings-section__head"><div><h2 id="location-heading">School location</h2><p class="panel__sub">Choose a Nigerian state and enter the school’s city or local area.</p></div><span class="settings-section__icon" aria-hidden="true">⌖</span></div>
+            <div class="student-form-grid student-form-grid--three">
+              <div class="student-field"><label for="setting-country">Country</label><select id="setting-country"><option value="Nigeria" selected>Nigeria</option><option value="" disabled>More countries coming soon</option></select></div>
+              <div class="student-field"><label for="setting-state">State or FCT</label><select id="setting-state" required><option value="">Choose a state</option></select><p class="field__error" id="setting-state-error"></p></div>
+              <div class="student-field"><label for="setting-city">City or local area</label><input id="setting-city" maxlength="80" autocomplete="address-level2" required><p class="field__error" id="setting-city-error"></p></div>
+            </div>
+          </section>
+          <section class="settings-section settings-domain" data-search="student sign in email address domain abbreviation" aria-labelledby="domain-heading">
+            <div class="settings-section__head"><div><h2 id="domain-heading">Student sign-in addresses</h2><p class="panel__sub">Student accounts use their names and your school abbreviation.</p></div><span class="settings-section__icon" aria-hidden="true">@</span></div>
+            <div class="settings-domain__preview"><span>Example address</span><strong id="student-domain-preview">amara.okafor@ds.schoolplatform.com</strong></div>
+            <p class="settings-domain__note">Changing the abbreviation changes new student email addresses. Existing student addresses are kept as assigned.</p>
+          </section>
+          <p class="form-note" id="settings-note" role="status" aria-live="polite"></p>
+          <div class="settings-actions"><a class="btn btn--ghost" href="/admin/dashboard.html">Cancel</a><button class="btn" type="submit" id="save-school-settings">Save settings</button></div>
+        </form>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

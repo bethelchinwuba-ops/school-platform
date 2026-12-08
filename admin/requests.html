@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2563eb">
+  <title>Change requests | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script><script type="module" src="/js/admin-requests.js"></script>
+</head>
+<body class="portal-page" data-role="SCHOOL_ADMIN" data-page="requests">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Admin navigation"><a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a><nav class="sidebar__nav" id="sidebar-nav" aria-label="Admin menu"></nav><div class="sidebar__foot" id="school-chip"></div></aside>
+    <div class="scrim" id="scrim"></div><div class="main">
+      <header class="topbar"><button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button><div class="search"><input id="request-search" type="search" placeholder="Search requests" aria-label="Search change requests"></div><span class="topbar__spacer"></span><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button><button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button><div class="user"><button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button><div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div></div></header>
+      <main class="content">
+        <div class="page-head"><div><p class="platform-eyebrow">SCHOOL OPERATIONS</p><h1>Change requests</h1><p>Review requests about student and family records before making updates.</p></div></div>
+        <p class="notice" id="request-error" hidden></p>
+        <section class="stats request-summary" aria-label="Request summary"><article class="panel stat"><p class="stat__label">All requests</p><p class="stat__value" id="request-total">—</p></article><article class="panel stat"><p class="stat__label">Waiting for review</p><p class="stat__value" id="request-pending">—</p></article><article class="panel stat"><p class="stat__label">Approved</p><p class="stat__value" id="request-approved">—</p></article><article class="panel stat"><p class="stat__label">Declined</p><p class="stat__value" id="request-declined">—</p></article></section>
+        <section class="panel request-panel"><div class="portal-panel-head"><div><h2>Requests from families and staff</h2><p class="panel__sub" id="request-summary">Loading requests…</p></div><label class="portal-filter"><span>Show</span><select id="request-status"><option value="">All requests</option><option>Pending</option><option>Approved</option><option>Declined</option></select></label></div><div class="table-wrap"><table class="table request-table"><thead><tr><th scope="col">Request</th><th scope="col">Student</th><th scope="col">Submitted by</th><th scope="col">Received</th><th scope="col">Status</th><th scope="col">Review</th></tr></thead><tbody id="request-rows"></tbody></table></div></section>
+      </main>
+    </div>
+  </div>
+  <dialog class="student-dialog" id="request-dialog" aria-labelledby="request-dialog-title"><form class="student-dialog__inner" id="request-review-form"><div class="student-dialog__head"><div><p class="student-dialog__eyebrow">REVIEW REQUEST</p><h2 id="request-dialog-title">Request details</h2><p id="request-dialog-caption"></p></div><button class="student-dialog__close" id="close-request" type="button" aria-label="Close review">×</button></div><div class="request-detail-box" id="request-detail"></div><label class="notice-field"><span>Review note (optional)</span><textarea id="request-review-note" rows="3" maxlength="300" placeholder="Add a short note for the record"></textarea></label><p class="form-note" id="request-review-error" role="status" aria-live="polite"></p><div class="student-dialog__actions"><button class="btn btn--ghost" id="cancel-request" type="button">Cancel</button><button class="btn btn--ghost" id="decline-request" type="button">Decline</button><button class="btn" type="submit">Approve request</button></div></form></dialog>
+</body>
+</html>

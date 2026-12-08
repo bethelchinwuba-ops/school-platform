@@ -22,15 +22,15 @@
         <span>School Platform</span>
       </a>
       <div>
-        <h1>Verify your <span class="accent">email</span></h1>
-        <p>This one-time code proves the email is yours and keeps your school's data safe.</p>
+        <h1 id="verify-headline">Verify your <span class="accent">email</span></h1>
+        <p id="verify-description">This one-time code proves the email is yours and keeps your school's data safe.</p>
       </div>
-      <a class="back" href="register.html">← Back to register</a>
+      <a class="back" id="verify-back" href="register.html">← Back to register</a>
     </section>
 
     <form class="auth__form" id="otp-form" novalidate>
-      <h2>Check your email</h2>
-      <p class="otp__sent">We sent a 6-digit code to <strong id="email-masked">your email</strong>.</p>
+      <h2 id="verify-form-title">Check your email</h2>
+      <p class="otp__sent"><span id="verify-message-prefix">We sent a 6-digit code to</span> <strong id="email-masked">your email</strong>.</p>
 
       <div class="otp" id="otp" role="group" aria-label="Verification code">
         <input class="otp__box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
@@ -53,7 +53,6 @@
       </p>
 
       <p class="form-note form-note--success" id="done" aria-live="polite"></p>
-      <p class="demo" id="demo"></p>
     </form>
   </main>
 

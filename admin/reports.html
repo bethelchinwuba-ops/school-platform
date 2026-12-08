@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script>
+  <script type="module" src="/js/admin-reports.js"></script>
+</head>
+<body class="portal-page" data-role="SCHOOL_ADMIN" data-page="reports">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a>
+      <nav class="sidebar__nav" id="sidebar-nav" aria-label="Admin menu"></nav>
+      <div class="sidebar__foot" id="school-chip"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button>
+        <div class="search"><input type="search" placeholder="Search reports (coming soon)" aria-label="Search reports" disabled></div>
+        <span class="topbar__spacer"></span>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+        <button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button>
+        <div class="user">
+          <button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button>
+          <div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div>
+        </div>
+      </header>
+      <main class="content">
+        <div class="page-head">
+          <div><h1>School reports</h1><p>A quick summary of enrolment, attendance and published results.</p></div>
+          <div class="page-actions"><button class="btn btn--ghost" id="print-report" type="button">Print report</button></div>
+        </div>
+        <p class="notice" id="reports-error" hidden>Could not load school reports. Please refresh the page.</p>
+        <section class="stats report-summary" aria-label="School report summary">
+          <article class="panel stat"><p class="stat__label">Students</p><p class="stat__value" id="report-students">—</p><span class="report-stat-foot" id="report-active-students"></span></article>
+          <article class="panel stat"><p class="stat__label">Active teachers</p><p class="stat__value" id="report-teachers">—</p></article>
+          <article class="panel stat"><p class="stat__label">Classes</p><p class="stat__value" id="report-classes">—</p></article>
+          <article class="panel stat"><p class="stat__label">Weekly attendance</p><p class="stat__value" id="report-attendance">—</p></article>
+        </section>
+        <section class="grid-2 report-charts">
+          <article class="panel">
+            <h2>Attendance this week</h2><p class="panel__sub">Daily share of students marked present.</p>
+            <div class="report-attendance-chart" id="report-attendance-chart" role="img" aria-label="Attendance this week"></div>
+          </article>
+          <article class="panel">
+            <h2>Published result snapshot</h2><p class="panel__sub">Averages from the latest published report.</p>
+            <div class="report-grade-average"><span>Average score</span><strong id="report-result-average">—</strong></div>
+            <div class="report-grade-list" id="report-grade-list"></div>
+            <p class="report-stat-foot" id="report-subject-count"></p>
+          </article>
+        </section>
+        <section class="panel report-classes">
+          <h2>Class enrolment</h2><p class="panel__sub">Student and teacher counts by class.</p>
+          <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Class</th><th scope="col">Group</th><th scope="col">Students</th><th scope="col">Teachers</th></tr></thead><tbody id="report-classes-body"></tbody></table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

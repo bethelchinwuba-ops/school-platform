@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>Students | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script>
+  <script type="module" src="/js/admin-students.js"></script>
+</head>
+<body class="portal-page" data-role="SCHOOL_ADMIN" data-page="students">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a>
+      <nav class="sidebar__nav" id="sidebar-nav" aria-label="Admin menu"></nav>
+      <div class="sidebar__foot" id="school-chip"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button>
+        <div class="search"><input type="search" placeholder="Search students" aria-label="Search students" disabled></div>
+        <span class="topbar__spacer"></span>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+        <button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button>
+        <div class="user">
+          <button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span>
+          </button>
+          <div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div>
+        </div>
+      </header>
+      <main class="content">
+        <div class="page-head">
+          <div><h1>Students</h1><p>Keep your student records organised in one place.</p></div>
+          <div class="page-actions"><a class="btn btn--ghost" href="/admin/families.html">Family access</a><button class="btn" id="add-student" type="button">Add student</button></div>
+        </div>
+        <p class="student-page-note">Student records from your school appear here.</p>
+        <p class="notice" id="students-load-error" hidden></p>
+        <section class="student-summary" aria-label="Student summary">
+          <article class="panel stat"><p class="stat__label">Total students</p><p class="stat__value" id="total-count">0</p></article>
+          <article class="panel stat"><p class="stat__label">Active students</p><p class="stat__value" id="active-count">0</p></article>
+          <article class="panel stat"><p class="stat__label">Classes</p><p class="stat__value" id="class-count">0</p></article>
+        </section>
+        <section class="panel" aria-labelledby="student-list-title">
+          <h2 id="student-list-title">Student list</h2>
+          <p class="panel__sub" id="list-summary">Browse and manage the students enrolled at your school.</p>
+          <div class="student-tools">
+            <input id="student-search" type="search" placeholder="Search by name or registration number" aria-label="Search students by name or registration number">
+            <select id="class-filter" aria-label="Filter by class"><option value="">All classes</option></select>
+            <select id="status-filter" aria-label="Filter by status"><option value="">All statuses</option><option>Active</option><option>Pending</option><option>Inactive</option></select>
+          </div>
+          <div class="table-wrap">
+            <table class="table student-table">
+              <thead><tr><th scope="col">Student</th><th scope="col">Class</th><th scope="col">Student sign-in email</th><th scope="col">Parent / guardian</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="students-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="student-dialog" id="student-dialog" aria-labelledby="student-dialog-title">
+    <form class="student-dialog__inner" id="student-form" novalidate>
+      <div class="student-dialog__head">
+        <div><p class="student-dialog__eyebrow">STUDENT ENROLMENT</p><h2 id="student-dialog-title">Add a student</h2><p>Enter the student and guardian information. The registration number is assigned automatically.</p></div>
+        <button class="student-dialog__close" id="close-dialog" type="button" aria-label="Close form">×</button>
+      </div>
+      <input id="student-id" type="hidden">
+      <section class="student-form-section" aria-labelledby="student-details-heading">
+        <div class="student-form-section__head"><h3 id="student-details-heading">Student details</h3><p>Basic information for the school record.</p></div>
+        <div class="student-form-grid student-form-grid--three">
+          <div class="student-field"><label for="student-first-name">First name</label><input id="student-first-name" autocomplete="given-name" maxlength="60" required><p class="field__error" id="first-name-error"></p></div>
+          <div class="student-field"><label for="student-surname">Surname</label><input id="student-surname" autocomplete="family-name" maxlength="60" required><p class="field__error" id="surname-error"></p></div>
+          <div class="student-field"><label for="student-other-names">Other names <span class="student-field__optional">Optional</span></label><input id="student-other-names" autocomplete="additional-name" maxlength="80"><p class="field__error"></p></div>
+        </div>
+        <div class="student-form-grid student-form-grid--two student-form-grid--spaced">
+          <div class="student-field"><label for="student-entry-year">Year entered school</label><input id="student-entry-year" type="number" min="2000" max="2100" step="1" inputmode="numeric" required><p class="field__error" id="entry-year-error"></p></div>
+          <div class="student-field"><label for="student-class">Class</label><select id="student-class" required><option value="">Choose a class</option></select><p class="field__error" id="class-error"></p></div>
+          <div class="student-field"><label for="student-dob">Date of birth</label><input id="student-dob" type="date" required><p class="field__error" id="dob-error"></p></div>
+          <div class="student-field"><label for="student-status">Enrollment status</label><select id="student-status"><option>Active</option><option>Pending</option><option>Inactive</option></select><p class="field__error"></p></div>
+        </div>
+        <div class="student-registration-preview">
+          <div><strong>Registration number</strong><span id="registration-help">Choose the entry year and class to preview the assigned number.</span></div>
+          <output id="student-reg-preview" aria-live="polite">—</output>
+        </div>
+        <p class="student-reg-example">Examples: junior <strong>2026/001</strong> · senior <strong>2025/SCI/006</strong></p>
+        <div class="student-registration-preview student-login-preview">
+          <div><strong>Student sign-in email</strong><span>Generated from the student’s first name and surname.</span></div>
+          <output id="student-login-preview" aria-live="polite">first.surname@schoolabbr.schoolplatform.com</output>
+        </div>
+        <p class="student-reg-example">Give this address to the student when their school account is ready.</p>
+      </section>
+      <section class="student-form-section" aria-labelledby="guardian-details-heading">
+        <div class="student-form-section__head"><h3 id="guardian-details-heading">Parent or guardian</h3><p>Contact details for school communication.</p></div>
+        <div class="student-form-grid">
+          <div class="student-field"><label for="guardian-name">Full name</label><input id="guardian-name" autocomplete="name" maxlength="100" required><p class="field__error" id="guardian-name-error"></p></div>
+          <div class="student-field"><label for="guardian-phone">Phone number</label><input id="guardian-phone" type="tel" autocomplete="tel" maxlength="30" pattern="[+0-9() -]{7,30}" required><p class="field__error" id="guardian-phone-error"></p></div>
+          <div class="student-field student-field--wide"><label for="student-address">Home address</label><textarea id="student-address" rows="2" maxlength="240" required></textarea><p class="field__error" id="address-error"></p></div>
+        </div>
+      </section>
+      <p class="form-note" id="student-form-note" role="status" aria-live="polite"></p>
+      <div class="student-dialog__actions"><button class="btn btn--ghost" id="cancel-dialog" type="button">Cancel</button><button class="btn" type="submit">Save student</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

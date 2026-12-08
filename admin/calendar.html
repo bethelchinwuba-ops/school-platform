@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>Academic Calendar | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script>
+  <script type="module" src="/js/admin-calendar.js"></script>
+</head>
+<body class="portal-page" data-role="SCHOOL_ADMIN" data-page="calendar">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"><a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a><nav class="sidebar__nav" id="sidebar-nav" aria-label="Admin menu"></nav><div class="sidebar__foot" id="school-chip"></div></aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar"><button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button><div class="search"><input type="search" placeholder="Search the school" aria-label="Search the school" disabled></div><span class="topbar__spacer"></span><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button><button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button><div class="user"><button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button><div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div></div></header>
+      <main class="content">
+        <div class="page-head"><div><h1>Academic calendar</h1><p>Organise school sessions and term dates.</p></div><div class="page-actions"><button class="btn" id="add-session" type="button">Add session</button></div></div>
+        <p class="student-page-note">Set one current session and one current term. These dates will guide attendance and results.</p>
+        <section class="calendar-summary" aria-label="Academic calendar summary">
+          <article class="panel calendar-summary-card"><span class="calendar-summary-icon">↗</span><div><p class="stat__label">Current session</p><p class="calendar-summary-value" id="current-session-summary">—</p></div></article>
+          <article class="panel calendar-summary-card"><span class="calendar-summary-icon calendar-summary-icon--alt">◷</span><div><p class="stat__label">Current term</p><p class="calendar-summary-value" id="current-term-summary">—</p></div></article>
+          <article class="panel calendar-summary-card"><span class="calendar-summary-icon calendar-summary-icon--soft">▦</span><div><p class="stat__label">Terms in this session</p><p class="calendar-summary-value" id="term-count-summary">0</p></div></article>
+        </section>
+        <section class="panel calendar-panel" aria-labelledby="term-list-title">
+          <div class="calendar-panel-head"><div><h2 id="term-list-title">Term schedule</h2><p class="panel__sub" id="calendar-caption">Manage term dates for the selected session.</p></div><button class="btn btn--ghost" id="add-term" type="button">Add term</button></div>
+          <div class="calendar-session-toolbar">
+            <label class="calendar-session-select" for="calendar-session-select"><span>Academic session</span><select id="calendar-session-select"></select></label>
+            <div class="calendar-session-actions"><span class="calendar-session-status" id="calendar-session-status"></span><button class="calendar-action-btn" id="edit-session" type="button">Edit session</button><button class="calendar-action-btn" id="set-current-session" type="button" hidden>Make current</button><button class="calendar-action-btn calendar-action-btn--danger" id="remove-session" type="button">Remove</button></div>
+          </div>
+          <div class="calendar-session-dates" id="calendar-session-dates"></div>
+          <div class="table-wrap"><table class="table calendar-table"><thead><tr><th scope="col">Term</th><th scope="col">Starts</th><th scope="col">Ends</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="terms-body"></tbody></table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="student-dialog class-dialog" id="session-dialog" aria-labelledby="session-dialog-title">
+    <form class="student-dialog__inner" id="session-form" novalidate>
+      <div class="student-dialog__head"><div><p class="student-dialog__eyebrow">ACADEMIC SETUP</p><h2 id="session-dialog-title">Add an academic session</h2><p>Set the start and end of a school year.</p></div><button class="student-dialog__close" id="close-session-dialog" type="button" aria-label="Close form">×</button></div>
+      <input id="session-id" type="hidden">
+      <section class="student-form-section"><div class="student-form-grid student-form-grid--two">
+        <div class="student-field"><label for="session-name">Session name</label><input id="session-name" placeholder="2026/2027" maxlength="9" required><p class="field__error" id="session-name-error"></p></div>
+        <div class="student-field"><label for="session-start">Start date</label><input id="session-start" type="date" required><p class="field__error" id="session-start-error"></p></div>
+        <div class="student-field"><label for="session-end">End date</label><input id="session-end" type="date" required><p class="field__error" id="session-end-error"></p></div>
+        <label class="calendar-current-check"><input id="session-current" type="checkbox"><span><strong>Set as current session</strong><small>This becomes the active school year.</small></span></label>
+      </div></section>
+      <p class="form-note" id="session-form-note" role="status" aria-live="polite"></p>
+      <div class="student-dialog__actions"><button class="btn btn--ghost" id="cancel-session-dialog" type="button">Cancel</button><button class="btn" type="submit">Save session</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="student-dialog class-dialog" id="term-dialog" aria-labelledby="term-dialog-title">
+    <form class="student-dialog__inner" id="term-form" novalidate>
+      <div class="student-dialog__head"><div><p class="student-dialog__eyebrow">TERM SETUP</p><h2 id="term-dialog-title">Add a term</h2><p>Enter the dates and status for this school term.</p></div><button class="student-dialog__close" id="close-term-dialog" type="button" aria-label="Close form">×</button></div>
+      <input id="term-id" type="hidden">
+      <section class="student-form-section"><div class="student-form-grid student-form-grid--two">
+        <div class="student-field"><label for="term-name">Term</label><select id="term-name" required><option value="">Choose a term</option></select><p class="field__error" id="term-name-error"></p></div>
+        <div class="student-field"><label for="term-status">Status</label><select id="term-status"><option value="UPCOMING">Upcoming</option><option value="CURRENT">Current</option><option value="COMPLETED">Completed</option></select><p class="field__error"></p></div>
+        <div class="student-field"><label for="term-start">Start date</label><input id="term-start" type="date" required><p class="field__error" id="term-start-error"></p></div>
+        <div class="student-field"><label for="term-end">End date</label><input id="term-end" type="date" required><p class="field__error" id="term-end-error"></p></div>
+      </div></section>
+      <p class="form-note" id="term-form-note" role="status" aria-live="polite"></p>
+      <div class="student-dialog__actions"><button class="btn btn--ghost" id="cancel-term-dialog" type="button">Cancel</button><button class="btn" type="submit">Save term</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

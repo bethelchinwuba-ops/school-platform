@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>Student promotion | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script>
+  <script type="module" src="/js/admin-promotion.js"></script>
+</head>
+<body class="portal-page" data-role="SCHOOL_ADMIN" data-page="promotion">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a>
+      <nav class="sidebar__nav" id="sidebar-nav" aria-label="Admin menu"></nav>
+      <div class="sidebar__foot" id="school-chip"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button>
+        <div class="search"><input type="search" placeholder="Student promotion" aria-label="Student promotion" disabled></div>
+        <span class="topbar__spacer"></span>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+        <button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button>
+        <div class="user">
+          <button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button>
+          <div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div>
+        </div>
+      </header>
+      <main class="content">
+        <div class="page-head"><div><h1>Student promotion</h1><p>Move selected students into their next class while keeping their admission numbers.</p></div></div>
+        <p class="student-page-note">Promotion changes each student’s current class. Their original admission number and entry details remain unchanged.</p>
+        <p class="notice" id="promotion-error" hidden></p>
+        <section class="stats promotion-summary" aria-label="Promotion selection summary">
+          <article class="panel stat"><p class="stat__label">Students in class</p><p class="stat__value" id="promotion-class-count">0</p></article>
+          <article class="panel stat"><p class="stat__label">Eligible students</p><p class="stat__value" id="promotion-eligible-count">0</p></article>
+          <article class="panel stat"><p class="stat__label">Selected to move</p><p class="stat__value" id="promotion-selected-count">0</p></article>
+        </section>
+        <section class="panel promotion-panel" aria-labelledby="promotion-panel-title">
+          <div class="promotion-toolbar"><div><h2 id="promotion-panel-title">Choose students and destination</h2><p class="panel__sub" id="promotion-caption">Select a source class to see its students.</p></div>
+            <div class="promotion-filters">
+              <label class="attendance-filter"><span>Current class</span><select id="promotion-source"><option value="">Choose a class</option></select></label>
+              <label class="attendance-filter"><span>Move to class</span><select id="promotion-target" disabled><option value="">Choose a destination</option></select></label>
+            </div>
+          </div>
+          <div class="table-wrap"><table class="table promotion-table"><thead><tr><th scope="col"><label class="promotion-select-all"><input id="promotion-select-all" type="checkbox" aria-label="Select all eligible students"><span>Select</span></label></th><th scope="col">Student</th><th scope="col">Admission number</th><th scope="col">Current class</th><th scope="col">Status</th></tr></thead><tbody id="promotion-students"><tr><td colspan="5" class="table-empty">Choose a class to load students.</td></tr></tbody></table></div>
+          <div class="promotion-footer"><p class="form-note" id="promotion-note" role="status" aria-live="polite"></p><button class="btn" id="promote-selected" type="button" disabled>Promote selected students</button></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

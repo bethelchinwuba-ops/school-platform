@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2563eb">
+  <title>Assessments | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script><script type="module" src="/js/teacher-assessments.js"></script>
+</head>
+<body class="portal-page" data-role="TEACHER" data-page="assessments">
+  <div class="portal" id="portal"><aside class="sidebar" id="sidebar" aria-label="Teacher navigation"><a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a><nav class="sidebar__nav" id="sidebar-nav" aria-label="Teacher menu"></nav><div class="sidebar__foot" id="school-chip"></div></aside><div class="scrim" id="scrim"></div><div class="main">
+    <header class="topbar"><button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button><div class="search"><input id="assessment-search" type="search" placeholder="Search assessments" aria-label="Search assessments"></div><span class="topbar__spacer"></span><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button><button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button><div class="user"><button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button><div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div></div></header>
+    <main class="content"><div class="page-head"><div><p class="platform-eyebrow">TEACHING TOOLS</p><h1>Assessments</h1><p>Plan classwork, quizzes and assignments for your assigned classes.</p></div><a class="btn btn--ghost" href="/teacher/results.html">Compile results <span aria-hidden="true">→</span></a></div><p class="notice" id="assessment-error" hidden></p>
+      <section class="teacher-assessment-layout">
+        <article class="panel teacher-assessment-create"><div class="portal-panel-head"><div><h2>Plan an assessment</h2><p class="panel__sub">Only your assigned classes and subjects are available.</p></div></div><form id="assessment-form" class="portal-form" novalidate>
+          <label class="notice-field notice-field--wide"><span>Assessment title</span><input id="assessment-title" type="text" maxlength="100" placeholder="For example, algebra practice" required></label>
+          <label class="notice-field"><span>Class</span><select id="assessment-class" required><option value="">Choose class</option></select></label>
+          <label class="notice-field"><span>Subject</span><select id="assessment-subject" required><option value="">Choose subject</option></select></label>
+          <label class="notice-field"><span>Type</span><select id="assessment-type"><option>Classwork</option><option>Quiz</option><option>Assignment</option><option>Test</option></select></label>
+          <label class="notice-field"><span>Due date</span><input id="assessment-date" type="date" required></label>
+          <label class="notice-field"><span>Maximum score</span><input id="assessment-points" type="number" min="1" max="100" value="20" required></label>
+          <p class="form-note portal-form-note" id="assessment-note" role="status" aria-live="polite"></p>
+          <div class="portal-form-actions"><button class="btn" type="submit" id="assessment-save">Add assessment</button></div>
+        </form></article>
+        <article class="panel teacher-assessment-overview"><div class="teacher-assessment-overview__icon" aria-hidden="true">✓</div><h2>Keep work organised</h2><p>Set a due date and maximum score so learners know what to prepare. Use Compile results to enter term marks after assessments are complete.</p><a href="/teacher/results.html" class="text-link">Go to result compilation <span aria-hidden="true">→</span></a></article>
+      </section>
+      <section class="panel assessment-list-panel"><div class="portal-panel-head"><div><h2>My assessments</h2><p class="panel__sub" id="assessment-summary">Loading assessments…</p></div><label class="portal-filter"><span>Status</span><select id="assessment-filter"><option value="">All statuses</option><option>Open</option><option>Scheduled</option><option>Completed</option></select></label></div><div class="table-wrap"><table class="table assessment-table"><thead><tr><th scope="col">Assessment</th><th scope="col">Class and subject</th><th scope="col">Due date</th><th scope="col">Students</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead><tbody id="assessment-rows"></tbody></table></div></section>
+    </main>
+  </div></div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2563eb">
+  <title>Attendance events | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script><script type="module" src="/js/admin-attendance-events.js"></script>
+</head>
+<body class="portal-page" data-role="SCHOOL_ADMIN" data-page="attendance-events">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"><a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a><nav class="sidebar__nav" id="sidebar-nav" aria-label="Admin menu"></nav><div class="sidebar__foot" id="school-chip"></div></aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar"><button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button><div class="search"><input type="search" placeholder="Attendance events" aria-label="Attendance events" disabled></div><span class="topbar__spacer"></span><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button><button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button><div class="user"><button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button><div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div></div></header>
+      <main class="content">
+        <div class="page-head"><div><h1>Attendance events</h1><p>Create a school register and assign a teacher to each class taking part.</p></div><div class="page-actions"><a class="btn btn--ghost" href="/admin/attendance.html">Open class register</a></div></div>
+        <p class="student-page-note">For a general school event, assign a teacher to each class they will mark. Teachers only see the classes assigned to them.</p>
+        <p class="notice" id="attendance-event-error" hidden></p>
+        <form class="panel attendance-event-form" id="attendance-event-form" novalidate>
+          <div class="settings-section__head"><div><h2>Create an attendance event</h2><p class="panel__sub" id="event-type-help">Set up class attendance for a school day.</p></div><span class="settings-section__icon" aria-hidden="true">✓</span></div>
+          <div class="student-form-grid student-form-grid--three">
+            <div class="student-field student-field--wide"><label for="event-title">Event name</label><input id="event-title" maxlength="100" placeholder="For example, Friday class attendance" required></div>
+            <div class="student-field"><label for="event-date">Date</label><input id="event-date" type="date" required></div>
+            <div class="student-field"><label for="event-type">Attendance type</label><select id="event-type"><option value="CLASS">Class attendance</option><option value="GENERAL">General school event</option></select></div>
+          </div>
+          <div class="student-field attendance-event-notes"><label for="event-notes">Instructions for teachers <span class="student-field__optional">Optional</span></label><textarea id="event-notes" rows="2" maxlength="300" placeholder="Add any attendance instructions for staff."></textarea></div>
+          <div class="class-tools attendance-assignment-head"><div><h3>Class and teacher assignments</h3><p class="panel__sub">Choose each class and the teacher responsible for its register.</p></div><button class="btn btn--ghost" id="assign-all-classes" type="button">Select all classes</button></div>
+          <div class="table-wrap"><table class="table attendance-assignment-table"><thead><tr><th scope="col">Include</th><th scope="col">Class</th><th scope="col">Assigned teacher</th></tr></thead><tbody id="attendance-assignment-rows"><tr><td colspan="3" class="table-empty">Loading classes…</td></tr></tbody></table></div>
+          <p class="form-note" id="attendance-event-note" role="status" aria-live="polite"></p>
+          <div class="settings-actions"><button class="btn" type="submit" id="save-attendance-event">Create event</button></div>
+        </form>
+        <section class="attendance-event-list-section"><div class="class-tools"><div><h2>Created events</h2><p class="panel__sub" id="attendance-events-caption">Events assigned to school staff.</p></div></div><div class="attendance-event-list" id="attendance-event-list"><article class="panel table-empty">Loading attendance events…</article></div></section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2563eb">
+  <title>Schools | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script><script type="module" src="/js/platform-schools.js"></script>
+</head>
+<body class="portal-page" data-role="SUPER_ADMIN" data-page="schools">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Platform navigation"><a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a><nav class="sidebar__nav" id="sidebar-nav" aria-label="Platform admin menu"></nav><div class="sidebar__foot" id="school-chip"></div></aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar"><button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button><div class="search"><input id="platform-school-search" type="search" placeholder="Search schools or locations" aria-label="Search schools and locations"></div><span class="topbar__spacer"></span><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button><button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button><div class="user"><button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button><div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div></div></header>
+      <main class="content">
+        <div class="page-head"><div><p class="platform-eyebrow">GLOBAL OPERATIONS</p><h1>Schools</h1><p>Browse registered schools, their locations and activity.</p></div></div>
+        <p class="notice" id="schools-load-error" hidden>Could not load the school directory.</p>
+        <section class="stats platform-stats" aria-label="School directory summary"><article class="panel stat"><p class="stat__label">Schools listed</p><p class="stat__value" id="school-total">—</p></article><article class="panel stat"><p class="stat__label">Active</p><p class="stat__value" id="school-active">—</p></article><article class="panel stat"><p class="stat__label">Needs review</p><p class="stat__value" id="school-review">—</p></article><article class="panel stat"><p class="stat__label">Students</p><p class="stat__value" id="school-student-total">—</p></article></section>
+        <section class="panel platform-schools-panel"><div class="platform-panel-head"><div><h2>School directory</h2><p class="panel__sub" id="school-directory-summary">Loading schools…</p></div><label class="platform-filter"><span>Status</span><select id="school-status-filter"><option value="">All statuses</option><option>Active</option><option>Review</option></select></label></div>
+          <div class="table-wrap"><table class="table"><thead><tr><th scope="col">School</th><th scope="col">Location</th><th scope="col">Students</th><th scope="col">Staff</th><th scope="col">Status</th><th scope="col">Last active</th></tr></thead><tbody id="school-directory"><tr><td class="table-empty" colspan="6">Loading school directory…</td></tr></tbody></table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

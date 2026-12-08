@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2563eb">
+  <title>Admin roles | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script><script type="module" src="/js/admin-roles.js"></script>
+</head>
+<body class="portal-page" data-role="SCHOOL_ADMIN" data-page="roles">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"><a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a><nav class="sidebar__nav" id="sidebar-nav" aria-label="Admin menu"></nav><div class="sidebar__foot" id="school-chip"></div></aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar"><button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button><div class="search"><input type="search" placeholder="Search admin roles" aria-label="Search admin roles" disabled></div><span class="topbar__spacer"></span><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button><button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button><div class="user"><button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button><div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div></div></header>
+      <main class="content">
+        <div class="page-head"><div><h1>Admin roles</h1><p>Invite trusted school leaders with a role assigned by you.</p></div></div>
+        <p class="student-page-note">The invitation link is the sign-in approval. The role is fixed by the school admin and cannot be chosen on the sign-in page.</p>
+        <section class="roles-grid">
+          <form class="panel admin-invite-panel" id="admin-invite-form" novalidate>
+            <div class="settings-section__head"><div><h2>Invite a co-admin</h2><p class="panel__sub">Send an invitation to a school leader or ICT administrator.</p></div><span class="settings-section__icon" aria-hidden="true">+</span></div>
+            <div class="student-field"><label for="admin-invite-email">Email address</label><input id="admin-invite-email" type="email" autocomplete="email" maxlength="160" placeholder="name@example.com" required><p class="field__error" id="admin-invite-email-error"></p></div>
+            <div class="student-field"><label for="admin-invite-title">Admin role</label><select id="admin-invite-title" required><option value="">Choose a role</option><option>Principal</option><option>Vice Principal</option><option>ICT Administrator</option><option>Co-administrator</option></select><p class="field__error" id="admin-invite-title-error"></p></div>
+            <p class="roles-security-note" id="invite-expiry-note">Only the invited email can accept this link.</p>
+            <p class="form-note" id="admin-invite-note" role="status" aria-live="polite"></p>
+            <button class="btn" id="create-admin-invite" type="submit">Create invitation</button>
+            <div class="invite-link-panel" id="invite-link-panel" hidden>
+              <div><strong>Invitation link created</strong><p>Share this private invitation link with the invited email address.</p></div>
+              <input id="created-invite-link" type="text" readonly aria-label="New admin invitation link">
+              <div class="invite-link-actions"><button class="btn btn--ghost" id="copy-admin-invite" type="button">Copy link</button><a class="btn" id="email-admin-invite" href="#">Open email draft</a></div>
+            </div>
+          </form>
+          <aside class="panel roles-guide">
+            <span class="settings-section__icon" aria-hidden="true">✓</span><h2>Role access</h2>
+            <p>Each invited admin enters their name through the private invitation link. Their school role is already assigned.</p>
+            <ul><li><strong>Principal</strong><span>School-wide academic and staff oversight</span></li><li><strong>Vice Principal</strong><span>Day-to-day school administration</span></li><li><strong>ICT Administrator</strong><span>School platform and records support</span></li><li><strong>Co-administrator</strong><span>General admin access for a trusted leader</span></li></ul>
+          </aside>
+        </section>
+        <section class="panel admin-invitations-panel"><div class="class-tools"><div><h2>Invitations</h2><p class="panel__sub" id="admin-invite-summary">Current and accepted school admin invitations.</p></div></div>
+          <div class="table-wrap"><table class="table admin-invitations-table"><thead><tr><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Created</th><th scope="col">Action</th></tr></thead><tbody id="admin-invitations-body"></tbody></table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family dashboard | School Platform</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <script src="/js/theme.js"></script>
+  <script type="module" src="/js/parent-dashboard.js"></script>
+</head>
+<body class="portal-page" data-role="PARENT" data-page="dashboard">
+  <div class="portal" id="portal">
+    <aside class="sidebar" id="sidebar" aria-label="Family navigation">
+      <a class="brand" href="/index.html"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>School Platform</span></a>
+      <nav class="sidebar__nav" id="sidebar-nav" aria-label="Family menu"></nav>
+      <div class="sidebar__foot" id="school-chip"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" data-icon="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"></button>
+        <div class="search"><input type="search" placeholder="Family portal" aria-label="Family portal" disabled></div>
+        <span class="topbar__spacer"></span>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+        <button class="icon-btn" type="button" data-icon="bell" data-soon="Notifications" aria-label="Notifications"></button>
+        <div class="user">
+          <button class="user__btn" id="user-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar">?</span><span class="user__text"><span class="user__name" id="user-name"></span><span class="user__role" id="user-role"></span></span></button>
+          <div class="menu" id="user-menu" data-open="false" role="menu"><button type="button" role="menuitem" data-soon="Profile">Profile</button><button type="button" role="menuitem" id="signout">Sign out</button></div>
+        </div>
+      </header>
+      <main class="content">
+        <div class="page-head parent-page-head">
+          <div><p class="platform-eyebrow">FAMILY SPACE</p><h1>Family dashboard</h1><p>School progress, notices and meetings for the children linked to your account.</p></div>
+          <div class="page-actions parent-child-actions"><label for="parent-child-select">Child</label><select id="parent-child-select"><option value="">Loading children…</option></select><button class="btn" id="add-child" type="button">Add a child</button></div>
+        </div>
+        <p class="notice" id="parent-error" hidden></p>
+        <section class="panel parent-child-card" id="child-overview">
+          <div class="parent-child-avatar" id="child-avatar">—</div>
+          <div class="parent-child-identity"><span class="student-dialog__eyebrow">STUDENT PROFILE</span><h2 id="child-name">Choose a child</h2><p id="child-details">Link a child to see school updates.</p></div>
+          
+        </section>
+        <section class="stats parent-summary" aria-label="Child progress summary">
+          <article class="panel stat"><p class="stat__label">Attendance</p><p class="stat__value" id="child-attendance">—</p><span class="report-stat-foot" id="child-attendance-detail"></span></article>
+          <article class="panel stat"><p class="stat__label">Last published average</p><p class="stat__value" id="child-average">—</p><span class="report-stat-foot" id="child-result-term"></span></article>
+          <article class="panel stat"><p class="stat__label">Class</p><p class="stat__value parent-class-value" id="child-class">—</p><span class="report-stat-foot">Current class</span></article>
+          <article class="panel stat"><p class="stat__label">School messages</p><p class="stat__value" id="child-notice-count">0</p><span class="report-stat-foot">For this family and class</span></article>
+        </section>
+        <section class="parent-dashboard-grid">
+          <article class="panel parent-results-panel" id="child-progress">
+            <div class="parent-panel-head"><div><h2>Last published report</h2><p class="panel__sub" id="parent-report-caption">Only reports released by the school appear here.</p></div><span class="platform-panel-badge">Published</span></div>
+            <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Subject</th><th scope="col">Coursework</th><th scope="col">Exam</th><th scope="col">Total</th><th scope="col">Grade</th><th scope="col">Remark</th></tr></thead><tbody id="parent-results-body"></tbody></table></div>
+          </article>
+          <article class="panel parent-notices-panel" id="parent-notices">
+            <div class="parent-panel-head"><div><h2>Notices and meetings</h2><p class="panel__sub">Updates from the school and your child’s teachers.</p></div><span class="parent-notice-count" id="parent-notice-badge">0</span></div>
+            <div class="parent-notice-list" id="parent-notice-list"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog class="student-dialog" id="add-child-dialog" aria-labelledby="add-child-title">
+    <form class="student-dialog__inner parent-link-form" id="parent-link-form" novalidate>
+      <div class="student-dialog__head">
+        <div><p class="student-dialog__eyebrow">LINK A STUDENT</p><h2 id="add-child-title">Add a child</h2><p>Enter the school-issued family link code.</p></div>
+        <button class="student-dialog__close" id="close-add-child" type="button" aria-label="Close form">×</button>
+      </div>
+      <label class="notice-field"><span>Family link code</span><input id="child-link-code" type="text" maxlength="32" autocomplete="off" placeholder="Enter the code from school" required></label>
+      <p class="form-note" id="child-link-error" role="status" aria-live="polite"></p>
+      <div class="student-dialog__actions"><button class="btn btn--ghost" id="cancel-add-child" type="button">Cancel</button><button class="btn" type="submit">Link child</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
