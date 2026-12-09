@@ -144,7 +144,11 @@ dialog.addEventListener("click", (event) => {
 document.getElementById("parent-link-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   try {
-    const child = await addParentChildByCode(session.user.id, document.getElementById("child-link-code").value);
+    const child = await addParentChildByCode(
+      session.user.id,
+      document.getElementById("child-link-code").value,
+      session.user.fullName || ""
+    );
     dialog.close();
     await loadChildren(child.id);
     toast(child.fullName + " added to your family account.");

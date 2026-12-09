@@ -645,11 +645,11 @@ export async function getParentChildren(parentId) {
     })));
 }
 
-export async function addParentChildByCode(parentId, linkCode) {
+export async function addParentChildByCode(parentId, linkCode, parentName = "") {
   if (isLiveSession()) {
     const payload = await schoolApi("/api/parent/children", {
       method: "POST",
-      body: JSON.stringify({ code: linkCode }),
+      body: JSON.stringify({ code: linkCode, parentName: String(parentName || "").trim() }),
     });
     return structuredClone(payload.child);
   }
