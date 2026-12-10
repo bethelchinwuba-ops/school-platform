@@ -135,6 +135,11 @@ function openForm(student) {
   classSelect.value = student?.classId || classes.find((item) => item.name === student?.className)?.id || "";
   document.getElementById("student-dob").value = student?.dateOfBirth || "";
   document.getElementById("student-status").value = student?.status || "Active";
+  document.getElementById("student-temp-password").value = "";
+  document.getElementById("student-confirm-password").value = "";
+  document.getElementById("student-password-help").textContent = student?.hasLogin
+    ? "Leave blank to keep the current password. Enter a new temporary password only if you need to reset it."
+    : "Create a starter password and share it privately. The student must replace it at first sign-in.";
   document.getElementById("guardian-name").value = student?.guardianName || "";
   document.getElementById("student-address").value = student?.address || "";
   document.getElementById("guardian-phone").value = student?.guardianPhone || "";
@@ -301,6 +306,10 @@ form.addEventListener("submit", async (event) => {
   const guardianName = document.getElementById("guardian-name").value.trim();
   const guardianPhone = document.getElementById("guardian-phone").value.trim();
   const address = document.getElementById("student-address").value.trim();
+  const temporaryPassword = document.getElementById("student-temp-password").value;
+  const confirmTemporaryPassword = document.getElementById("student-confirm-password").value;
+  const studentId = document.getElementById("student-id").value;
+  const needsStudentPassword = !editingStudent?.hasLogin;
   const note = document.getElementById("student-form-note");
   const errors = {
     firstName: firstName.length < 2 ? "Enter the student’s first name." : "",
@@ -313,6 +322,12 @@ form.addEventListener("submit", async (event) => {
     guardianName: !guardianName ? "Enter a parent or guardian name." : "",
     guardianPhone: !/^[+0-9() -]{7,30}$/.test(guardianPhone) ? "Enter a valid phone number." : "",
     address: address.length < 5 ? "Enter the student’s home address." : "",
+    password: (needsStudentPassword && (temporaryPassword.length < 8 || temporaryPassword.length > 128)) || (temporaryPassword && (temporaryPassword.length < 8 || temporaryPassword.length > 128))
+      ? "Use a temporary password between 8 and 128 characters."
+      : "",
+    passwordConfirm: temporaryPassword && confirmTemporaryPassword !== temporaryPassword
+      ? "The temporary passwords do not match."
+      : "",
   };
   document.getElementById("first-name-error").textContent = errors.firstName;
   document.getElementById("surname-error").textContent = errors.surname;
@@ -324,6 +339,8 @@ form.addEventListener("submit", async (event) => {
   document.getElementById("guardian-name-error").textContent = errors.guardianName;
   document.getElementById("guardian-phone-error").textContent = errors.guardianPhone;
   document.getElementById("address-error").textContent = errors.address;
+  document.getElementById("student-password-error").textContent = errors.password;
+  document.getElementById("student-confirm-password-error").textContent = errors.passwordConfirm;
   if (Object.values(errors).some(Boolean)) return;
 
   const saveButton = form.querySelector('button[type="submit"]');
@@ -331,7 +348,7 @@ form.addEventListener("submit", async (event) => {
   saveButton.textContent = "Saving…";
   try {
     const student = await saveStudent({
-      id: document.getElementById("student-id").value || undefined,
+      id: studentId || undefined,
       firstName,
       surname,
       otherNames: document.getElementById("student-other-names").value,
@@ -340,6 +357,8 @@ form.addEventListener("submit", async (event) => {
       entryYear: year,
       classId,
       studentEmail: studentSignInEmail(editingStudent),
+      temporaryPassword,
+      confirmTemporaryPassword,
       dateOfBirth,
       status: document.getElementById("student-status").value,
       guardianName,

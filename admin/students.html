@@ -103,6 +103,10 @@
           </div>
           <p class="field-help" id="student-login-help">Enter the student’s first name and surname above. The address will appear here automatically.</p>
         </div>
+        <div class="student-form-grid student-form-grid--two student-form-grid--spaced">
+          <div class="student-field"><label for="student-temp-password">Temporary password</label><input id="student-temp-password" type="password" autocomplete="new-password" minlength="8" maxlength="128"><p class="field-help" id="student-password-help">Create a starter password and share it privately. The student must replace it at first sign-in.</p><p class="field__error" id="student-password-error"></p></div>
+          <div class="student-field"><label for="student-confirm-password">Confirm temporary password</label><input id="student-confirm-password" type="password" autocomplete="new-password" minlength="8" maxlength="128"><p class="field__error" id="student-confirm-password-error"></p></div>
+        </div>
       </section>
       <section class="student-form-section" aria-labelledby="guardian-details-heading">
         <div class="student-form-section__head"><h3 id="guardian-details-heading">Parent or guardian</h3><p>Contact details for school communication.</p></div>

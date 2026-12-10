@@ -78,6 +78,8 @@
         <div class="student-form-grid student-form-grid--two student-form-grid--spaced">
           <div class="student-field"><label for="teacher-email">Email address</label><input id="teacher-email" type="email" autocomplete="email" maxlength="120" required><p class="field__error" id="teacher-email-error"></p></div>
           <div class="student-field"><label for="teacher-phone">Phone number</label><input id="teacher-phone" type="tel" autocomplete="tel" maxlength="30" required><p class="field__error" id="teacher-phone-error"></p></div>
+          <div class="student-field"><label for="teacher-temp-password">Temporary password</label><input id="teacher-temp-password" type="password" autocomplete="new-password" minlength="8" maxlength="128"><p class="student-field__optional" id="teacher-password-help">Create a starter password and share it privately. The teacher must replace it at first sign-in.</p><p class="field__error" id="teacher-password-error"></p></div>
+          <div class="student-field"><label for="teacher-confirm-password">Confirm temporary password</label><input id="teacher-confirm-password" type="password" autocomplete="new-password" minlength="8" maxlength="128"><p class="field__error" id="teacher-confirm-password-error"></p></div>
           <div class="student-field"><label for="teacher-status">Staff status</label><select id="teacher-status"><option>Active</option><option>On leave</option><option>Inactive</option></select><p class="field__error"></p></div>
         </div>
       </section>

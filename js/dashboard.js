@@ -11,6 +11,10 @@ if (!token) {
   const memberships = Array.isArray(user.memberships) ? user.memberships : [];
   const roles = [...new Set(memberships.map((membership) => membership.role).filter(Boolean))];
 
+  if (user.mustChangePassword) {
+    window.location.replace("/change-password.html");
+  } else {
+
   // Add a line here each time a portal is built.
   const portalFor = {
     SUPER_ADMIN: "/platform-admin/dashboard.html",
@@ -37,5 +41,6 @@ if (!token) {
       sessionStorage.removeItem("demoMode");
       window.location.href = "/signin.html";
     });
+  }
   }
 }

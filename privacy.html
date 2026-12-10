@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A plain-language overview of the school and student information handled by School Platform and its access controls." />
+    <title>Privacy &amp; security | School Platform</title>
+    <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/landing.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32" /><span>School Platform</span></a>
+      <div class="actions"><a class="btn btn--ghost" href="/login">Log in</a><a class="btn" href="/register">Get started</a></div>
+    </header>
+    <main class="container section legal-page">
+      <p class="eyebrow">Privacy &amp; security overview</p>
+      <h1>Student information deserves <span class="accent">careful access.</span></h1>
+      <p class="lead">This page describes the current product controls in plain language. It is not a complete privacy policy or a school data-processing agreement.</p>
+      <div class="legal-grid">
+        <article class="card"><h2>Information in the platform</h2><p>Depending on the school’s use, records may include names, school email addresses, class, date of birth, gender, guardian contact details, attendance, assessments, results and school notices.</p></article>
+        <article class="card"><h2>Who can see records</h2><p>Accounts are assigned school roles. School administrators manage school records, teachers use their assigned classroom tools, and family accounts are linked to children by the school’s family-link process.</p></article>
+        <article class="card"><h2>Account protection</h2><p>Passwords are stored as password hashes. Administrative sign-ins require email verification and a one-time code. The site and API use HTTPS when accessed through their hosted addresses.</p></article>
+        <article class="card"><h2>Hosting providers</h2><p>The current deployment serves the website through Vercel, runs the API on Render and stores application records in Supabase Postgres.</p></article>
+      </div>
+      <aside class="legal-note"><strong>Before using real student records:</strong> schools should request the full privacy policy, data-processing terms, retention and deletion process, and a direct privacy contact from the platform operator. Those formal details still need to be published.</aside>
+      <p><a class="more" href="/">← Back to School Platform</a></p>
+    </main>
+  </body>
+</html>

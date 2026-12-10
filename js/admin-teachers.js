@@ -82,8 +82,13 @@ function openForm(teacher) {
   document.getElementById("teacher-other-names").value = teacher?.otherNames || "";
   document.getElementById("teacher-email").value = teacher?.email || "";
   document.getElementById("teacher-phone").value = teacher?.phone || "";
+  document.getElementById("teacher-temp-password").value = "";
+  document.getElementById("teacher-confirm-password").value = "";
   document.getElementById("teacher-status").value = teacher?.status || "Active";
   document.getElementById("teacher-dialog-title").textContent = teacher ? "Edit teacher" : "Add a teacher";
+  document.getElementById("teacher-password-help").textContent = teacher
+    ? "Leave blank to keep the current password. Enter a new temporary password only if you need to reset it."
+    : "Create a starter password and share it privately. The teacher must replace it at first sign-in.";
   renderClassOptions(teacher?.classIds || []);
   renderSubjectOptions(teacher?.subjectIds || []);
   dialog.showModal();
@@ -172,6 +177,9 @@ form.addEventListener("submit", async (event) => {
   const surname = document.getElementById("teacher-surname").value.trim();
   const email = document.getElementById("teacher-email").value.trim();
   const phone = document.getElementById("teacher-phone").value.trim();
+  const temporaryPassword = document.getElementById("teacher-temp-password").value;
+  const confirmTemporaryPassword = document.getElementById("teacher-confirm-password").value;
+  const teacherId = document.getElementById("teacher-id").value;
   const subjectIds = [...subjectOptions.querySelectorAll('input[name="teacher-subject"]:checked')].map((checkbox) => checkbox.value);
   const classIds = [...classOptions.querySelectorAll('input[name="teacher-class"]:checked')].map((checkbox) => checkbox.value);
   const errors = {
@@ -179,6 +187,12 @@ form.addEventListener("submit", async (event) => {
     surname: surname.length < 2 ? "Enter the teacher’s surname." : "",
     email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "Enter a valid email address." : "",
     phone: !/^[+0-9() -]{7,30}$/.test(phone) ? "Enter a valid phone number." : "",
+    password: (!teacherId && (temporaryPassword.length < 8 || temporaryPassword.length > 128)) || (temporaryPassword && (temporaryPassword.length < 8 || temporaryPassword.length > 128))
+      ? "Use a temporary password between 8 and 128 characters."
+      : "",
+    passwordConfirm: temporaryPassword && confirmTemporaryPassword !== temporaryPassword
+      ? "The temporary passwords do not match."
+      : "",
     subjects: !subjectIds.length ? "Choose at least one subject from the list." : "",
     classes: !classIds.length ? "Select at least one class." : "",
   };
@@ -186,6 +200,8 @@ form.addEventListener("submit", async (event) => {
   document.getElementById("teacher-surname-error").textContent = errors.surname;
   document.getElementById("teacher-email-error").textContent = errors.email;
   document.getElementById("teacher-phone-error").textContent = errors.phone;
+  document.getElementById("teacher-password-error").textContent = errors.password;
+  document.getElementById("teacher-confirm-password-error").textContent = errors.passwordConfirm;
   document.getElementById("teacher-subjects-error").textContent = errors.subjects;
   document.getElementById("teacher-classes-error").textContent = errors.classes;
   if (Object.values(errors).some(Boolean)) return;
@@ -195,12 +211,14 @@ form.addEventListener("submit", async (event) => {
   button.textContent = "Saving…";
   try {
     const teacher = await saveTeacher({
-      id: document.getElementById("teacher-id").value || undefined,
+      id: teacherId || undefined,
       firstName,
       surname,
       otherNames: document.getElementById("teacher-other-names").value,
       email,
       phone,
+      temporaryPassword,
+      confirmTemporaryPassword,
       subjectIds,
       classIds,
       status: document.getElementById("teacher-status").value,

@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>School Platform</title>
+    <title>School Platform | Attendance, Results and Student Progress</title>
+    <meta name="description" content="Manage school attendance, results, notices and student progress in one place for school administrators, teachers, students and families." />
+    <meta property="og:title" content="School Platform | A clearer view of school life" />
+    <meta property="og:description" content="Attendance, results and student progress for administrators, teachers, students and families." />
+    <meta property="og:type" content="website" />
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
@@ -22,18 +26,19 @@
         <a href="#home">Home</a>
         <a href="#about">About us</a>
         <a href="#features">Features</a>
+        <a href="#preview">Preview</a>
         <a href="#how">How it works</a>
         <a href="#contact">Contact</a>
-        <a class="btn btn--ghost links__cta" href="signin.html">Log in</a>
-        <a class="btn links__cta" href="register.html">Register school</a>
+        <a class="btn btn--ghost links__cta" href="/login">Log in</a>
+        <a class="btn links__cta" href="/register">Get started</a>
       </nav>
 
       <div class="actions">
         <button class="icon-btn" id="theme-toggle" aria-label="Switch theme">
           ◐
         </button>
-        <a class="btn btn--ghost" href="signin.html">Log in</a>
-        <a class="btn" href="register.html">Register school</a>
+        <a class="btn btn--ghost" href="/login">Log in</a>
+        <a class="btn" href="/register">Get started</a>
         <button
           class="icon-btn menu-btn"
           id="menu-toggle"
@@ -54,12 +59,12 @@
             <span class="muted">place.</span>
           </h1>
           <p>
-            Attendance, results and progress for admins, teachers, students and
-            parents, all in one secure platform.
+            Attendance, results and progress for school administrators,
+            teachers, students and parents in one connected platform.
           </p>
           <div class="hero__buttons">
-            <a class="btn" href="register.html">Register your school →</a>
-            <a class="btn btn--ghost" href="signin.html">Log in</a>
+            <a class="btn" href="/register">Get started →</a>
+            <a class="btn btn--ghost" href="/login">Log in</a>
           </div>
         </div>
 
@@ -84,6 +89,38 @@
           </div>
         </div>
       </section>
+
+      <section class="container section reveal product-preview" id="preview">
+        <p class="eyebrow">Product preview · sample records</p>
+        <h2>See the information schools work with</h2>
+        <p class="lead">These interface previews use fictional sample data. They do not show a real school's records.</p>
+        <div class="preview-grid">
+          <article class="preview-window">
+            <div class="preview-chrome"><span></span><span></span><span></span><small>Teacher workspace</small></div>
+            <div class="preview-body">
+              <div class="preview-heading"><div><span>TERM 2 · 2026</span><h3>Results overview</h3></div><b>JSS 2 Blue</b></div>
+              <div class="preview-stats"><div><small>Subjects</small><strong>8</strong></div><div><small>Class list</small><strong>28</strong></div><div><small>Entry status</small><strong>In progress</strong></div></div>
+              <div class="preview-table" role="table" aria-label="Sample results preview">
+                <div class="preview-row preview-row--head" role="row"><span>SUBJECT</span><span>SCORES</span><span>STATUS</span></div>
+                <div class="preview-row" role="row"><span>Mathematics</span><span>24 / 28</span><em>In progress</em></div>
+                <div class="preview-row" role="row"><span>English</span><span>28 / 28</span><em class="preview-done">Complete</em></div>
+                <div class="preview-row" role="row"><span>Basic Science</span><span>19 / 28</span><em>In progress</em></div>
+              </div>
+            </div>
+          </article>
+          <article class="preview-window preview-window--progress">
+            <div class="preview-chrome"><span></span><span></span><span></span><small>Family view</small></div>
+            <div class="preview-body">
+              <div class="preview-heading"><div><span>LEARNER SUMMARY</span><h3>Progress this term</h3></div><b>Sample learner</b></div>
+              <div class="progress-score"><div><strong>82%</strong><small>Overall average · sample</small></div><span>↗</span></div>
+              <div class="progress-subject"><div><span>Mathematics</span><strong>82%</strong></div><i><b style="width:82%"></b></i></div>
+              <div class="progress-subject"><div><span>English</span><strong>76%</strong></div><i><b style="width:76%"></b></i></div>
+              <div class="progress-subject"><div><span>Basic Science</span><strong>89%</strong></div><i><b style="width:89%"></b></i></div>
+              <p class="preview-note">Example layout only. Results appear to families after the school publishes them.</p>
+            </div>
+          </article>
+        </div>
+      </section>
       <section class="container section reveal" id="about">
         <p class="eyebrow">About us</p>
         <h2>
@@ -91,10 +128,10 @@
           <span class="accent">school</span> community
         </h2>
         <p class="lead">
-          We built this platform to take the paperwork out of school life.
-          Admins set up the school, teachers record attendance and scores in
-          minutes, and students and parents see progress clearly, all in one
-          secure place.
+          School Platform brings school records, classroom work and family
+          updates into one workspace. Schools set up their classes and users;
+          teachers record attendance and assessments; families see the
+          information the school shares with them.
         </p>
       </section>
       <section class="container section reveal" id="features">
@@ -161,33 +198,13 @@
         <p class="eyebrow">Contact us</p>
         <h2>Let's talk about your <span class="accent">school</span></h2>
         <p class="lead">
-          Questions or a special request? Send us a message and we will
-          reply by email.
+          We’re preparing the public contact and pricing details. You can still
+          create a school account or sign in to an existing one.
         </p>
-
-        <form class="card contact" id="contact-form">
-          <label for="c-name">Your name</label>
-          <input id="c-name" type="text" placeholder="Your name" required />
-
-          <label for="c-email">Email</label>
-          <input
-            id="c-email"
-            type="email"
-            placeholder="name@example.com"
-            required
-          />
-
-          <label for="c-message">Message</label>
-          <textarea
-            id="c-message"
-            rows="5"
-            placeholder="How can we help?"
-            required
-          ></textarea>
-
-          <button class="btn" type="submit">Send message</button>
-          <p class="form-note" id="form-note" aria-live="polite"></p>
-        </form>
+        <div class="contact-actions">
+          <a class="btn" href="/register">Get started</a>
+          <a class="btn btn--ghost" href="/login">Log in</a>
+        </div>
       </section>
     </main>
     <footer class="footer">
@@ -210,6 +227,7 @@
               <li><a href="#home">Home</a></li>
               <li><a href="#about">About us</a></li>
               <li><a href="#features">Features</a></li>
+              <li><a href="#preview">Product preview</a></li>
               <li><a href="#how">How it works</a></li>
             </ul>
           </nav>
@@ -217,8 +235,8 @@
           <nav aria-label="Get started">
             <h4>Get started</h4>
             <ul>
-              <li><a href="register.html">Register your school</a></li>
-              <li><a href="signin.html">Log in</a></li>
+              <li><a href="/register">Get started</a></li>
+              <li><a href="/login">Log in</a></li>
               <li><a href="#contact">Contact us</a></li>
             </ul>
           </nav>
@@ -226,7 +244,7 @@
 
         <div class="footer__bottom">
           <span>© 2026 School Platform. All rights reserved.</span>
-          <span>Privacy · Terms</span>
+          <span><a href="/privacy">Privacy &amp; security</a></span>
         </div>
       </div>
     </footer>

@@ -30,20 +30,3 @@ const observer = new IntersectionObserver(
 document.querySelectorAll(".reveal").forEach(function (section) {
   observer.observe(section);
 });
-
-// 3. Contact form (front end only for now)
-const form = document.getElementById("contact-form");
-const note = document.getElementById("form-note");
-
-form.addEventListener("submit", function (event) {
-  event.preventDefault();
-
-  note.textContent = "Thank you! We will get back to you soon.";
-  note.classList.add("form-note--success");
-  form.reset();
-
-  setTimeout(function () {
-    note.textContent = "";
-    note.classList.remove("form-note--success");
-  }, 5000);
-});
