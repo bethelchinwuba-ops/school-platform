@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/api/:path*", "destination": "https://school-platform-backend-05mb.onrender.com/api/:path*" },
     { "source": "/login", "destination": "/signin.html" },
     { "source": "/signin", "destination": "/signin.html" },
     { "source": "/register", "destination": "/register.html" },
