@@ -1,6 +1,7 @@
 const token = sessionStorage.getItem("authToken");
 const authUser = JSON.parse(sessionStorage.getItem("authUser") || "{}");
 const form = document.getElementById("parent-link-form");
+const API_URL = window.SCHOOL_API_BASE_URL || window.location.origin;
 const input = document.getElementById("family-code");
 const note = document.getElementById("parent-link-error");
 const button = document.getElementById("link-child");
@@ -13,7 +14,7 @@ form.addEventListener("submit", async (event) => {
   button.disabled = true;
   button.textContent = "Checking code…";
   try {
-    const response = await fetch("/api/parent/children", {
+    const response = await fetch(`${API_URL}/api/parent/children`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -26,7 +27,7 @@ form.addEventListener("submit", async (event) => {
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(payload.error || "Could not link this child.");
-    const sessionResponse = await fetch("/api/auth/session", {
+    const sessionResponse = await fetch(`${API_URL}/api/auth/session`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     const sessionPayload = await sessionResponse.json().catch(() => ({}));

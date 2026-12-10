@@ -1,5 +1,5 @@
 
-const API_URL = window.location.origin;
+const API_URL = window.SCHOOL_API_BASE_URL || window.location.origin;
 const CODE_LIFETIME = 5 * 60;
 const RESEND_WAIT = 30;
 

@@ -5,10 +5,7 @@ const submitBtn = document.getElementById("submit");
 const note = document.getElementById("form-note");
 const token = new URLSearchParams(window.location.search).get("token") || "";
 
-const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
-const API_URL = isLocalHost
-  ? (window.location.port === "5000" ? window.location.origin : "http://127.0.0.1:5000")
-  : "https://school-platform-backend-05mb.onrender.com";
+const API_URL = window.SCHOOL_API_BASE_URL || window.location.origin;
 
 if (!token) {
   note.textContent = "This password reset link is missing or invalid. Request a new link.";

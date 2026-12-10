@@ -1,7 +1,5 @@
-// Register page: validation, password Show/Hide, strength meter, and the
-// call to the backend. The backend serves this page itself
-// (http://127.0.0.1:5000), so API paths are relative and need no CORS.
-const API_URL = "http://127.0.0.1:5000";
+// Register page: validation, password Show/Hide, strength meter, and backend call.
+const API_URL = window.SCHOOL_API_BASE_URL || window.location.origin;
 
 const form = document.getElementById("register-form");
 const submitBtn = form.querySelector('button[type="submit"]');

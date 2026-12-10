@@ -4,6 +4,7 @@ const passwordInput = document.getElementById("password");
 const submitBtn = document.getElementById("submit");
 const note = document.getElementById("form-note");
 const pwToggle = document.getElementById("pw-toggle");
+const API_URL = window.SCHOOL_API_BASE_URL || window.location.origin;
 
 document.querySelectorAll("[data-provider]").forEach((button) => {
   button.addEventListener("click", () => {
@@ -62,7 +63,7 @@ form.addEventListener("submit", async function (event) {
   submitBtn.disabled = true;
 
   try {
-    const response = await fetch("/api/auth/login", {
+    const response = await fetch(`${API_URL}/api/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-device-id": getDeviceId() },
       body: JSON.stringify({

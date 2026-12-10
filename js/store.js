@@ -2,6 +2,8 @@
 // Portal data comes from authenticated backend routes. Remove the old browser
 // preview cache so it cannot be mistaken for school records.
 
+import "./api-config.js";
+
 const KEY = "sp_sample_data_v1";
 try { localStorage.removeItem(KEY); } catch (error) { /* Storage may be unavailable. */ }
 
@@ -26,7 +28,7 @@ export function isLiveSession() {
 async function schoolApi(path, options = {}) {
   const token = liveAuthToken();
   if (!token) throw new Error("Sign in to manage your school profile.");
-  const response = await fetch(path, {
+  const response = await fetch(window.schoolApiUrl(path), {
     ...options,
     headers: {
       ...(options.body ? { "Content-Type": "application/json" } : {}),
@@ -512,7 +514,7 @@ export async function createAdminInvitation(invitation) {
 
 export async function getAdminInvitationByToken(token) {
   try {
-    const response = await fetch(`/api/auth/admin-invitations/${encodeURIComponent(token)}`);
+    const response = await fetch(window.schoolApiUrl(`/api/auth/admin-invitations/${encodeURIComponent(token)}`));
     const payload = await response.json().catch(() => ({}));
     if (response.ok && payload.invitation) return structuredClone({ ...payload.invitation, source: "live" });
   } catch (error) {
@@ -525,7 +527,7 @@ export async function getAdminInvitationByToken(token) {
 
 export async function acceptAdminInvitation(token, fullName, live = false) {
   if (live) {
-    const response = await fetch(`/api/auth/admin-invitations/${encodeURIComponent(token)}/accept`, {
+    const response = await fetch(window.schoolApiUrl(`/api/auth/admin-invitations/${encodeURIComponent(token)}/accept`), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ fullName }),
