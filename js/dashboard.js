@@ -8,7 +8,8 @@ if (!token) {
   window.location.replace("/signin.html");
 } else {
   const user = JSON.parse(sessionStorage.getItem("authUser") || "{}");
-  const role = user.memberships?.[0]?.role;
+  const memberships = Array.isArray(user.memberships) ? user.memberships : [];
+  const roles = [...new Set(memberships.map((membership) => membership.role).filter(Boolean))];
 
   // Add a line here each time a portal is built.
   const portalFor = {
@@ -19,13 +20,16 @@ if (!token) {
     PARENT: "/parent/dashboard.html",
   };
 
-  if (portalFor[role]) {
-    window.location.replace(portalFor[role]);
-  } else if (!user.memberships?.length) {
+  if (!roles.length) {
     window.location.replace("/parent/link.html");
+  } else if (roles.length === 1 && portalFor[roles[0]]) {
+    window.location.replace(portalFor[roles[0]]);
   } else {
     document.getElementById("who").textContent =
       user.fullName || user.name || user.email || "there";
+    document.getElementById("dashboard-message").textContent = roles.length > 1
+       ? "This account is connected to more than one portal role. For your security, ask the school to correct the account before signing in."
+      : "This account does not have a supported school portal yet. Contact your school administrator.";
 
     document.getElementById("logout").addEventListener("click", () => {
       sessionStorage.removeItem("authToken");

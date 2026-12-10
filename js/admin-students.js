@@ -28,6 +28,7 @@ let students = [];
 let classes = [];
 let editingStudent = null;
 let previewRequest = 0;
+let registrationNumberEdited = false;
 
 function studentNameParts(student) {
   if (!student) return { firstName: "", otherNames: "", surname: "" };
@@ -54,12 +55,25 @@ function fillClassSelect(selectedId = "") {
 
 async function updateRegistrationPreview(student = null) {
   const requestId = ++previewRequest;
-  const output = document.getElementById("student-reg-preview");
+  const input = document.getElementById("student-reg-number");
+  const copyButton = document.getElementById("copy-student-reg");
   const help = document.getElementById("registration-help");
 
   if (student?.id) {
-    output.textContent = student.regNo;
-    help.textContent = "This admission number was assigned when the student joined and will stay the same.";
+    input.value = student.regNo || "";
+    copyButton.disabled = !input.value;
+    help.textContent = "This is the student’s current admission number. You can edit it if needed.";
+    return;
+  }
+
+  if (editingStudent?.id && !registrationNumberEdited) {
+    input.value = editingStudent.regNo || "";
+    copyButton.disabled = !input.value;
+    help.textContent = "This is the student’s current admission number. You can edit it if needed.";
+    return;
+  }
+
+  if (registrationNumberEdited) {
     return;
   }
 
@@ -70,12 +84,15 @@ async function updateRegistrationPreview(student = null) {
     preview = await getRegistrationPreview(requestedYear, requestedClass);
   } catch (error) {
     if (requestId !== previewRequest) return;
-    output.textContent = "—";
+    if (registrationNumberEdited) return;
+    input.value = "";
+    copyButton.disabled = true;
     help.textContent = "The next number will be assigned when the student is saved.";
     return;
   }
-  if (requestId !== previewRequest || yearInput.value !== requestedYear || classSelect.value !== requestedClass) return;
-  output.textContent = /^\d{4}\//.test(preview) ? preview : "—";
+  if (requestId !== previewRequest || registrationNumberEdited || yearInput.value !== requestedYear || classSelect.value !== requestedClass) return;
+  input.value = /^\d{4}\//.test(preview) ? preview : "";
+  copyButton.disabled = !input.value;
   const chosenClass = classes.find((item) => item.id === classSelect.value);
   if (!chosenClass) {
     help.textContent = "Choose the entry year and class to preview the assigned number.";
@@ -91,16 +108,19 @@ function studentSignInEmail(student = null) {
   const clean = (value) => String(value || "").trim().toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
   const firstName = clean(student?.firstName || document.getElementById("student-first-name").value);
   const surname = clean(student?.surname || document.getElementById("student-surname").value);
-  if (!firstName || !surname) return "first.surname@" + schoolAbbreviation + ".schoolplatform.com";
+  if (!firstName || !surname) return "";
   return firstName + "." + surname + "@" + schoolAbbreviation + ".schoolplatform.com";
 }
 
 function updateStudentEmailPreview(student = null) {
-  document.getElementById("student-login-preview").textContent = studentSignInEmail(student);
+  const email = studentSignInEmail(student);
+  document.getElementById("student-login-email").value = email;
+  document.getElementById("copy-student-email").disabled = !email;
 }
 
 function openForm(student) {
   editingStudent = student || null;
+  registrationNumberEdited = false;
   form.reset();
   document.getElementById("student-form-note").textContent = "";
   document.querySelectorAll(".student-field .field__error").forEach((node) => { node.textContent = ""; });
@@ -109,6 +129,7 @@ function openForm(student) {
   document.getElementById("student-first-name").value = names.firstName;
   document.getElementById("student-surname").value = names.surname;
   document.getElementById("student-other-names").value = names.otherNames;
+  document.getElementById("student-gender").value = student?.gender || "";
   yearInput.value = student?.entryYear || String(new Date().getFullYear());
   yearInput.readOnly = Boolean(student);
   classSelect.value = student?.classId || classes.find((item) => item.name === student?.className)?.id || "";
@@ -231,8 +252,38 @@ classFilter.addEventListener("change", render);
 statusFilter.addEventListener("change", render);
 yearInput.addEventListener("input", () => updateRegistrationPreview());
 classSelect.addEventListener("change", () => updateRegistrationPreview());
+document.getElementById("student-reg-number").addEventListener("input", () => {
+  registrationNumberEdited = true;
+  document.getElementById("copy-student-reg").disabled = !document.getElementById("student-reg-number").value.trim();
+  document.getElementById("regno-error").textContent = "";
+});
 document.getElementById("student-first-name").addEventListener("input", () => updateStudentEmailPreview(editingStudent));
 document.getElementById("student-surname").addEventListener("input", () => updateStudentEmailPreview(editingStudent));
+document.getElementById("copy-student-reg").addEventListener("click", async () => {
+  const regNoInput = document.getElementById("student-reg-number");
+  if (!regNoInput.value.trim()) return;
+  try {
+    await navigator.clipboard.writeText(regNoInput.value.trim());
+    toast("Registration number copied.");
+  } catch (error) {
+    regNoInput.focus();
+    regNoInput.select();
+    toast("Number selected. Copy it from the field.");
+  }
+});
+document.getElementById("copy-student-email").addEventListener("click", async () => {
+  const email = document.getElementById("student-login-email").value;
+  if (!email) return;
+  try {
+    await navigator.clipboard.writeText(email);
+    toast("Student sign-in email copied.");
+  } catch (error) {
+    const emailInput = document.getElementById("student-login-email");
+    emailInput.focus();
+    emailInput.select();
+    toast("Email selected. Copy it from the field.");
+  }
+});
 
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
@@ -242,6 +293,8 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const firstName = document.getElementById("student-first-name").value.trim();
   const surname = document.getElementById("student-surname").value.trim();
+  const gender = document.getElementById("student-gender").value;
+  const regNo = document.getElementById("student-reg-number").value.trim().toUpperCase();
   const year = yearInput.value.trim();
   const classId = classSelect.value;
   const dateOfBirth = document.getElementById("student-dob").value;
@@ -252,6 +305,8 @@ form.addEventListener("submit", async (event) => {
   const errors = {
     firstName: firstName.length < 2 ? "Enter the student’s first name." : "",
     surname: surname.length < 2 ? "Enter the student’s surname." : "",
+    gender: !["Female", "Male"].includes(gender) ? "Choose the student’s gender." : "",
+    regNo: !/^\d{4}\/(?:\d{3}|(?:SCI|ART|COM)\/\d{3})$/.test(regNo) ? "Use the generated number format, for example 2026/001 or 2025/SCI/006." : "",
     year: !/^\d{4}$/.test(year) ? "Enter a four-digit entry year." : "",
     class: !classId ? "Choose a class from the list." : "",
     dob: !dateOfBirth || dateOfBirth > new Date().toISOString().slice(0, 10) ? "Enter a valid date of birth." : "",
@@ -261,6 +316,8 @@ form.addEventListener("submit", async (event) => {
   };
   document.getElementById("first-name-error").textContent = errors.firstName;
   document.getElementById("surname-error").textContent = errors.surname;
+  document.getElementById("gender-error").textContent = errors.gender;
+  document.getElementById("regno-error").textContent = errors.regNo;
   document.getElementById("entry-year-error").textContent = errors.year;
   document.getElementById("class-error").textContent = errors.class;
   document.getElementById("dob-error").textContent = errors.dob;
@@ -278,6 +335,8 @@ form.addEventListener("submit", async (event) => {
       firstName,
       surname,
       otherNames: document.getElementById("student-other-names").value,
+      gender,
+      regNo,
       entryYear: year,
       classId,
       studentEmail: studentSignInEmail(editingStudent),

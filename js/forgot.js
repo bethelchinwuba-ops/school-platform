@@ -4,36 +4,45 @@ const errorEl = document.getElementById("email-error");
 const submitBtn = document.getElementById("submit");
 const note = document.getElementById("form-note");
 
-form.addEventListener("submit", function (event) {
+const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const API_URL = isLocalHost
+  ? (window.location.port === "5000" ? window.location.origin : "http://127.0.0.1:5000")
+  : "https://school-platform-backend-05mb.onrender.com";
+
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  note.textContent = "";
+  note.classList.remove("form-note--success");
 
-  const email = emailInput.value.trim();
+  const email = emailInput.value.trim().toLowerCase();
   const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  errorEl.textContent = valid ? "" : "Enter a valid email address.";
+  emailInput.closest(".field").classList.toggle("field--invalid", !valid);
+  if (!valid) return;
 
-  if (!valid) {
-    errorEl.textContent = "Enter a valid email address.";
-    emailInput.closest(".field").classList.add("field--invalid");
-    return;
-  }
-
-  errorEl.textContent = "";
-  emailInput.closest(".field").classList.remove("field--invalid");
   submitBtn.classList.add("loading");
   submitBtn.disabled = true;
 
-  // Remember the email and why we are verifying it
-  sessionStorage.setItem("pendingEmail", email);
-  sessionStorage.setItem("otpPurpose", "reset");
+  try {
+    const response = await fetch(`${API_URL}/api/auth/password-reset/request`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    const data = await response.json().catch(() => ({}));
 
-  // The same message whether or not an account exists (see the note below)
-  note.textContent = "If an account exists for that email, we have sent a 6-digit code.";
+    if (!response.ok) {
+      throw new Error(data.error || data.message || "We could not start the password reset. Please try again.");
+    }
 
-  setTimeout(function () {
-    window.location.href = "verify.html";
-  }, 1500);
-});
-
-window.addEventListener("pageshow", function () {
-  submitBtn.classList.remove("loading");
-  submitBtn.disabled = false;
+    note.textContent = data.message || "If an account exists for that email, a password reset link has been sent.";
+    note.classList.add("form-note--success");
+  } catch (error) {
+    note.textContent = error instanceof TypeError
+      ? "Could not reach the server. Please try again."
+      : error.message || "We could not start the password reset. Please try again.";
+  } finally {
+    submitBtn.classList.remove("loading");
+    submitBtn.disabled = false;
+  }
 });

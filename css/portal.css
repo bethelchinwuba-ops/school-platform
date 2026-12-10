@@ -520,8 +520,12 @@ a.btn { display: inline-block; text-decoration: none; }
 .platform-status { display: inline-flex; padding: 4px 9px; border-radius: 99px; font-size: 11px; font-weight: 650; white-space: nowrap; }
 .platform-status--active { color: var(--ok); background: var(--ok-bg); }
 .platform-status--review { color: var(--warn); background: var(--warn-bg); }
-.student-login-preview { margin-top: 12px; }
-.student-login-preview output { max-width: 62%; color: var(--primary); font-size: 15px; letter-spacing: 0; overflow-wrap: anywhere; text-align: right; }
+.student-registration-field, .student-login-field { margin-top: 18px; }
+.student-login-input-row { display: flex; align-items: stretch; gap: 10px; }
+.student-login-input-row .student-login-input { flex: 1; min-width: 0; }
+.student-field input.student-login-input[readonly] { cursor: text; }
+.student-login-copy { min-width: 86px; }
+.student-login-copy:disabled { opacity: .55; cursor: not-allowed; }
 
 /* ---------- Teacher analysis cards ---------- */
 .teacher-insight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -638,7 +642,8 @@ a.btn { display: inline-block; text-decoration: none; }
   .platform-activity-item time { grid-column: 2; }
   .teacher-insight-grid { grid-template-columns: 1fr; }
   .platform-panel-head { align-items: flex-start; flex-direction: column; }
-  .student-login-preview output { max-width: 100%; text-align: left; }
+  .student-login-input-row { flex-direction: column; }
+  .student-login-copy { min-height: 44px; }
   .attendance-toolbar { flex-direction: column; }
   .attendance-filters { width: 100%; justify-content: stretch; }
   .attendance-filter { flex: 1 1 140px; }

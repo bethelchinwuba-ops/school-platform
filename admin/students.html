@@ -74,10 +74,11 @@
       <input id="student-id" type="hidden">
       <section class="student-form-section" aria-labelledby="student-details-heading">
         <div class="student-form-section__head"><h3 id="student-details-heading">Student details</h3><p>Basic information for the school record.</p></div>
-        <div class="student-form-grid student-form-grid--three">
+        <div class="student-form-grid student-form-grid--two">
           <div class="student-field"><label for="student-first-name">First name</label><input id="student-first-name" autocomplete="given-name" maxlength="60" required><p class="field__error" id="first-name-error"></p></div>
           <div class="student-field"><label for="student-surname">Surname</label><input id="student-surname" autocomplete="family-name" maxlength="60" required><p class="field__error" id="surname-error"></p></div>
           <div class="student-field"><label for="student-other-names">Other names <span class="student-field__optional">Optional</span></label><input id="student-other-names" autocomplete="additional-name" maxlength="80"><p class="field__error"></p></div>
+          <div class="student-field"><label for="student-gender">Gender</label><select id="student-gender" required><option value="">Choose gender</option><option value="Female">Female</option><option value="Male">Male</option></select><p class="field__error" id="gender-error"></p></div>
         </div>
         <div class="student-form-grid student-form-grid--two student-form-grid--spaced">
           <div class="student-field"><label for="student-entry-year">Year entered school</label><input id="student-entry-year" type="number" min="2000" max="2100" step="1" inputmode="numeric" required><p class="field__error" id="entry-year-error"></p></div>
@@ -85,16 +86,23 @@
           <div class="student-field"><label for="student-dob">Date of birth</label><input id="student-dob" type="date" required><p class="field__error" id="dob-error"></p></div>
           <div class="student-field"><label for="student-status">Enrollment status</label><select id="student-status"><option>Active</option><option>Pending</option><option>Inactive</option></select><p class="field__error"></p></div>
         </div>
-        <div class="student-registration-preview">
-          <div><strong>Registration number</strong><span id="registration-help">Choose the entry year and class to preview the assigned number.</span></div>
-          <output id="student-reg-preview" aria-live="polite">—</output>
+        <div class="student-field student-registration-field">
+          <label for="student-reg-number">Registration number</label>
+          <div class="student-login-input-row">
+            <input class="student-login-input" id="student-reg-number" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Generated from entry year and class" aria-describedby="registration-help" required>
+            <button class="btn btn--ghost student-login-copy" id="copy-student-reg" type="button" disabled>Copy</button>
+          </div>
+          <p class="field-help" id="registration-help">Choose the entry year and class to generate a number. You can edit it before saving.</p>
+          <p class="field__error" id="regno-error"></p>
         </div>
-        <p class="student-reg-example">Examples: junior <strong>2026/001</strong> · senior <strong>2025/SCI/006</strong></p>
-        <div class="student-registration-preview student-login-preview">
-          <div><strong>Student sign-in email</strong><span>Generated from the student’s first name and surname.</span></div>
-          <output id="student-login-preview" aria-live="polite">first.surname@schoolabbr.schoolplatform.com</output>
+        <div class="student-field student-login-field">
+          <label for="student-login-email">Student sign-in email</label>
+          <div class="student-login-input-row">
+            <input class="student-login-input" id="student-login-email" type="email" readonly placeholder="Generated as you type" aria-describedby="student-login-help">
+            <button class="btn btn--ghost student-login-copy" id="copy-student-email" type="button" disabled>Copy</button>
+          </div>
+          <p class="field-help" id="student-login-help">Enter the student’s first name and surname above. The address will appear here automatically.</p>
         </div>
-        <p class="student-reg-example">Give this address to the student when their school account is ready.</p>
       </section>
       <section class="student-form-section" aria-labelledby="guardian-details-heading">
         <div class="student-form-section__head"><h3 id="guardian-details-heading">Parent or guardian</h3><p>Contact details for school communication.</p></div>

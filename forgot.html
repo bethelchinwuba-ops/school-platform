@@ -23,7 +23,7 @@
       </a>
       <div>
         <h1>Forgot your <span class="accent">password?</span></h1>
-        <p>It happens. Enter your email and we will send a one-time code so you can choose a new password.</p>
+        <p>Enter the email on your account. If it is registered, we’ll send a secure link to set a new password.</p>
       </div>
       <a class="back" href="signin.html">← Back to sign in</a>
     </section>
@@ -33,11 +33,11 @@
 
       <div class="field">
         <label for="email">Email</label>
-        <input id="email" type="email" placeholder="name@example.com" autocomplete="email">
+        <input id="email" type="email" placeholder="Enter your account email" autocomplete="email" required>
         <p class="field__error" id="email-error"></p>
       </div>
 
-      <button class="btn" id="submit" type="submit">Send reset code</button>
+      <button class="btn" id="submit" type="submit">Send reset link</button>
       <p class="auth__switch">Remembered it? <a href="signin.html">Sign in</a></p>
       <p class="form-note" id="form-note" aria-live="polite"></p>
     </form>
